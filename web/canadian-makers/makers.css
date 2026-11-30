@@ -1,0 +1,4 @@
+#objects nav { flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1rem 0; }
+.maker-tools { max-width: 32rem; margin-top: 1.5rem; }
+.maker-object { padding: 1.1rem; border: 1px solid #c7d5d4; border-radius: 5px; background: white; overflow-wrap: anywhere; }
+.maker-object p { margin: .4rem 0; }

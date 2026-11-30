@@ -1,0 +1,158 @@
+{
+  "reviewed": "2026-11-30",
+  "objects": [
+    {
+      "id": "2001.0307.001",
+      "title": "Receiver, radio",
+      "date": "1925",
+      "maker": "Dominion Electrohome Industries Ltd.",
+      "model": "BAYVIEW 5",
+      "city": "Kitchener",
+      "province": "Ontario"
+    },
+    {
+      "id": "1998.0125.001",
+      "title": "Receiver, radio",
+      "date": "1930",
+      "maker": "Grimes Radio Corp. Ltd.",
+      "model": "PHONOLA",
+      "city": "Kitchener",
+      "province": "Ontario"
+    },
+    {
+      "id": "1985.0376.002",
+      "title": "Receiver, television",
+      "date": "1979",
+      "maker": "Electrohome",
+      "model": "VIDEOTEK 25 C41832",
+      "city": "Kitchener",
+      "province": "Ontario"
+    },
+    {
+      "id": "1985.0377.001",
+      "title": "Monitor, television",
+      "date": "1981",
+      "maker": "Electrohome",
+      "model": "TELCO-R-NK",
+      "city": "Kitchener",
+      "province": "Ontario"
+    },
+    {
+      "id": "1970.1527.001",
+      "title": "Telephone",
+      "date": "1937–1957",
+      "maker": "Northern Electric Co.",
+      "model": "UNIPHONE 2",
+      "city": "Montréal",
+      "province": "Québec"
+    },
+    {
+      "id": "1987.0973.001",
+      "title": "Receiver, radio",
+      "date": "1947–1948",
+      "maker": "Canadian Marconi Co.",
+      "model": "265",
+      "city": "Montréal",
+      "province": "Québec"
+    },
+    {
+      "id": "1971.0668.001",
+      "title": "Switch",
+      "date": "1965",
+      "maker": "Northern Electric Co.",
+      "model": "242A",
+      "city": "Montréal",
+      "province": "Québec"
+    },
+    {
+      "id": "1992.1241.001",
+      "title": "Computer",
+      "date": "1977",
+      "maker": "Dynalogic Corp. of Canada",
+      "model": "7042A",
+      "city": "Ottawa",
+      "province": "Ontario"
+    },
+    {
+      "id": "2001.0013.001",
+      "title": "Computer",
+      "date": "1982",
+      "maker": "Dynalogic Corp. Ltd.",
+      "model": "HYPERION PROTOTYPE",
+      "city": "Ottawa",
+      "province": "Ontario"
+    },
+    {
+      "id": "2001.0014.002",
+      "title": "Keyboard, computer",
+      "date": "1982",
+      "maker": "Dynalogic Info-Tech Corp.",
+      "model": "HYPERION",
+      "city": "Ottawa",
+      "province": "Ontario"
+    },
+    {
+      "id": "1969.0714.001",
+      "title": "Receiver, radio",
+      "date": "1925",
+      "maker": "Standard Radio Mfg. Corp. Ltd.",
+      "model": "420",
+      "city": "Toronto",
+      "province": "Ontario"
+    },
+    {
+      "id": "1969.0656.001",
+      "title": "Receiver, radio",
+      "date": "1932",
+      "maker": "Rogers Majestic Corp. Ltd.",
+      "model": "M-15",
+      "city": "Toronto",
+      "province": "Ontario"
+    },
+    {
+      "id": "1985.0364.001",
+      "title": "Vacuum tube",
+      "date": "1934",
+      "maker": "Rogers Radio Tubes Ltd.",
+      "model": "32",
+      "city": "Toronto",
+      "province": "Ontario"
+    },
+    {
+      "id": "2000.0012.001",
+      "title": "Pager & computer",
+      "date": "1999",
+      "maker": "Research in Motion Ltd.",
+      "model": "RIM INTER@ACTIVE PAGER 950/ INTERNET EDITION R900M-2-PW",
+      "city": "Waterloo",
+      "province": "Ontario"
+    },
+    {
+      "id": "2012.1027.001",
+      "title": "Computer, tablet",
+      "date": "2011",
+      "maker": "Research in Motion Ltd.",
+      "model": "Blackberry Playbook",
+      "city": "Waterloo",
+      "province": "Ontario"
+    },
+    {
+      "id": "2001.0328.001",
+      "title": "Receiver, radio",
+      "date": "1930",
+      "maker": "Radio Systems of Winnipeg",
+      "model": "",
+      "city": "Winnipeg",
+      "province": "Manitoba"
+    },
+    {
+      "id": "2001.0309.001",
+      "title": "Receiver, radio",
+      "date": "1950–1959",
+      "maker": "Thorcraft Radio Co.",
+      "model": "85EMTS",
+      "city": "Winnipeg",
+      "province": "Manitoba"
+    }
+  ]
+}

@@ -3,8 +3,14 @@
 [Explore the collection](https://coolcode.ca/signalrelics/): historical modems, computers, terminals, telephones, exchanges, telegraphs, radio equipment and storage hardware from Science Museum Group.
 
 <!-- coolcode:guide -->
-Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. The source edition is shown separately from the last successful check.
+Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. Browse Canadian makers separately by city, compare Ontario computers or trace Canadian radio receivers in Ingenium’s catalogue.
 <!-- /coolcode:guide -->
+
+## Canadian makers
+
+[Browse Ingenium catalogue objects by maker and city](https://coolcode.ca/signalrelics/canadian-makers/). The Ontario computing and Canadian radio selections have permanent pages with results visible before JavaScript loads. The place belongs to the museum’s manufacturer field and may differ from the factory or the object’s later home. Each factual entry credits Ingenium – Canada’s Museums of Science and Innovation and links to its accession. These entries are a reviewed selection, independent of the Science Museum Group bulk refresh.
+
+To expand this edition, open a public object page at `https://collections.ingenium.ca/en/id/<accession>/` and check its title, date, manufacturer, model, city and province against the record. Add those facts to `web/canadian-makers/records.json`, preserve date qualifiers, leave unknown models blank, and update the review date after checking the full selection. The offline build validates accession uniqueness and generates the pages. No image, catalogue description, API key or downloaded museum archive is needed for this selection.
 
 ## Use it
 

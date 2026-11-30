@@ -47,6 +47,13 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.get_by_role("link", name="Search Canadian makers and objects").click()
+                page.locator("#maker-search").fill("montreal 265")
+                assert page.locator(".maker-object:visible").count() == 1
+                assert "Marconi" in page.locator(".maker-object:visible").inner_text()
+                page.get_by_role("link", name="Ontario computers from Dynalogic and Research in Motion").click()
+                assert "HYPERION PROTOTYPE" in page.locator(".gallery").inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, details, saved persistence, safe text and mobile layout")

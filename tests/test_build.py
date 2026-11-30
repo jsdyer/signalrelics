@@ -48,6 +48,22 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(f'https://coolcode.ca/report/?tool={slug}' in page, enabled)
                 self.assertNotIn("{{", page)
 
+    def test_canadian_views_include_static_results_and_new_reviewed_objects(self):
+        source = self.root / "web/canadian-makers/records.json"
+        data = json.loads(source.read_text())
+        data["objects"].append(dict(data["objects"][0], id="2000.9999.001", city="Ottawa", model="<test>"))
+        source.write_text(json.dumps(data))
+        build(self.root)
+        pages = self.root / "dist/canadian-makers"
+        general = (pages / "index.html").read_text()
+        computers = (pages / "ontario-computers/index.html").read_text()
+        self.assertIn("2000.9999.001", general)
+        self.assertIn("&lt;test&gt;", computers)
+        self.assertIn("HYPERION PROTOTYPE", computers)
+        radios = (pages / "radio-receivers/index.html").read_text()
+        self.assertIn("Radio Systems of Winnipeg", radios)
+        self.assertNotIn("Blackberry Playbook", radios)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)
