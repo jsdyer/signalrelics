@@ -1,0 +1,520 @@
+{
+  "nmah_1191300": {
+    "fields": {
+      "creditLine": [
+        {
+          "content": "from Daniel Henderson",
+          "label": "Credit Line"
+        }
+      ],
+      "date": [
+        {
+          "content": "2000",
+          "label": "date made"
+        }
+      ],
+      "identifier": [
+        {
+          "content": "2003.0095.030",
+          "label": "ID Number"
+        },
+        {
+          "content": "2003.0095",
+          "label": "accession number"
+        },
+        {
+          "content": "2003.0095.030",
+          "label": "catalog number"
+        }
+      ],
+      "name": [
+        {
+          "content": "Research In Motion",
+          "label": "maker"
+        }
+      ],
+      "objectType": [
+        {
+          "content": "personal digital assistant",
+          "label": "Object Name"
+        }
+      ]
+    },
+    "imageRights": "Unspecified in this export",
+    "metadata": "CC0",
+    "museum": "National Museum of American History",
+    "museumPage": "https://americanhistory.si.edu/collections/object/nmah_1191300",
+    "record": "https://n2t.net/ark:/65665/ng49ca746aa-5f4b-704b-e053-15f76fa0b4fa",
+    "shard": "https://smithsonian-open-access.s3.amazonaws.com/metadata/edan/nmah/0d.txt",
+    "title": "Blackberry"
+  },
+  "nmah_1191302": {
+    "fields": {
+      "creditLine": [
+        {
+          "content": "from Daniel Henderson",
+          "label": "Credit Line"
+        }
+      ],
+      "date": [
+        {
+          "content": "2000",
+          "label": "Date made"
+        }
+      ],
+      "identifier": [
+        {
+          "content": "2003.0095.030.2",
+          "label": "ID Number"
+        },
+        {
+          "content": "2003.0095",
+          "label": "accession number"
+        },
+        {
+          "content": "2003.0095.030.2",
+          "label": "catalog number"
+        }
+      ],
+      "name": [
+        {
+          "content": "Research In Motion",
+          "label": "maker"
+        }
+      ],
+      "objectType": [
+        {
+          "content": "Software",
+          "label": "Object Name"
+        }
+      ]
+    },
+    "imageRights": "Unspecified in this export",
+    "metadata": "CC0",
+    "museum": "National Museum of American History",
+    "museumPage": "https://americanhistory.si.edu/collections/object/nmah_1191302",
+    "record": "https://n2t.net/ark:/65665/ng49ca746aa-5f4d-704b-e053-15f76fa0b4fa",
+    "shard": "https://smithsonian-open-access.s3.amazonaws.com/metadata/edan/nmah/05.txt",
+    "title": "Blackberry Desktop Software Internet Edition"
+  },
+  "nmah_1196841": {
+    "fields": {
+      "creditLine": [
+        {
+          "content": "Gerald Wright",
+          "label": "Credit Line"
+        }
+      ],
+      "date": [
+        {
+          "content": "1978",
+          "label": "date made"
+        }
+      ],
+      "identifier": [
+        {
+          "content": "1990.0407.03",
+          "label": "ID Number"
+        },
+        {
+          "content": "1990.0407.03",
+          "label": "catalog number"
+        },
+        {
+          "content": "1990.0407",
+          "label": "accession number"
+        }
+      ],
+      "name": [
+        {
+          "content": "Personal Software, Inc.",
+          "label": "maker"
+        }
+      ],
+      "objectType": [
+        {
+          "content": "Game, Computer",
+          "label": "Object Name"
+        }
+      ],
+      "place": [
+        {
+          "content": "United States: Massachusetts, Cambridge",
+          "label": "place made"
+        }
+      ]
+    },
+    "imageRights": "Unspecified in this export",
+    "metadata": "CC0",
+    "museum": "National Museum of American History",
+    "museumPage": "https://americanhistory.si.edu/collections/object/nmah_1196841",
+    "record": "https://n2t.net/ark:/65665/ng49ca746aa-5a2a-704b-e053-15f76fa0b4fa",
+    "shard": "https://smithsonian-open-access.s3.amazonaws.com/metadata/edan/nmah/a8.txt",
+    "title": "Software with Documentation, Microchess 2.0"
+  },
+  "nmah_1212793": {
+    "fields": {
+      "creditLine": [
+        {
+          "content": "from Bell Telephone Company of Canada",
+          "label": "Credit Line"
+        }
+      ],
+      "date": [
+        {
+          "content": "ca 1925",
+          "label": "date made"
+        }
+      ],
+      "identifier": [
+        {
+          "content": "EM.315088.23",
+          "label": "ID Number"
+        },
+        {
+          "content": "315088.23",
+          "label": "catalog number"
+        },
+        {
+          "content": "215009",
+          "label": "accession number"
+        }
+      ],
+      "name": [
+        {
+          "content": "Northern Electric Manufacturing Company",
+          "label": "maker"
+        }
+      ],
+      "objectType": [
+        {
+          "content": "Desk Telephone",
+          "label": "Object Name"
+        },
+        {
+          "content": "telephone",
+          "label": "Object Name"
+        },
+        {
+          "content": "desk telephone",
+          "label": "Object Name"
+        }
+      ]
+    },
+    "imageRights": "Unspecified in this export",
+    "metadata": "CC0",
+    "museum": "National Museum of American History",
+    "museumPage": "https://americanhistory.si.edu/collections/object/nmah_1212793",
+    "record": "https://n2t.net/ark:/65665/ng49ca746a8-038d-704b-e053-15f76fa0b4fa",
+    "shard": "https://smithsonian-open-access.s3.amazonaws.com/metadata/edan/nmah/dd.txt",
+    "title": "Northern Electric type 50 candlestick telephone"
+  },
+  "nmah_1212804": {
+    "fields": {
+      "creditLine": [
+        {
+          "content": "from Bell Telephone Company of Canada",
+          "label": "Credit Line"
+        }
+      ],
+      "date": [
+        {
+          "content": "1923",
+          "label": "Date made"
+        }
+      ],
+      "identifier": [
+        {
+          "content": "EM.315088.09",
+          "label": "ID Number"
+        },
+        {
+          "content": "315088.09",
+          "label": "catalog number"
+        },
+        {
+          "content": "215009",
+          "label": "accession number"
+        }
+      ],
+      "name": [
+        {
+          "content": "Northern Electric Manufacturing Company",
+          "label": "maker"
+        }
+      ],
+      "objectType": [
+        {
+          "content": "Telephone Amplifier",
+          "label": "Object Name"
+        }
+      ]
+    },
+    "imageRights": "Unspecified in this export",
+    "metadata": "CC0",
+    "museum": "National Museum of American History",
+    "museumPage": "https://americanhistory.si.edu/collections/object/nmah_1212804",
+    "record": "https://n2t.net/ark:/65665/ng49ca746aa-81de-704b-e053-15f76fa0b4fa",
+    "shard": "https://smithsonian-open-access.s3.amazonaws.com/metadata/edan/nmah/45.txt",
+    "title": "Northern Electric type 22-A-1 vacuum tube amplifier"
+  },
+  "nmah_1305777": {
+    "fields": {
+      "creditLine": [
+        {
+          "content": "Gift of John B. Priser",
+          "label": "Credit Line"
+        }
+      ],
+      "date": [
+        {
+          "content": "ca 1974",
+          "label": "date made"
+        }
+      ],
+      "identifier": [
+        {
+          "content": "1986.0988.247",
+          "label": "ID Number"
+        },
+        {
+          "content": "1986.0988.247",
+          "label": "catalog number"
+        },
+        {
+          "content": "1986.0988",
+          "label": "accession number"
+        }
+      ],
+      "name": [
+        {
+          "content": "Victor Comptometer Corporation",
+          "label": "maker"
+        },
+        {
+          "content": "General Instruments",
+          "label": "maker"
+        }
+      ],
+      "objectType": [
+        {
+          "content": "electronic calculator",
+          "label": "Object Name"
+        }
+      ],
+      "place": [
+        {
+          "content": "Canada",
+          "label": "place made"
+        }
+      ]
+    },
+    "imageRights": "Unspecified in this export",
+    "metadata": "CC0",
+    "museum": "National Museum of American History",
+    "museumPage": "https://americanhistory.si.edu/collections/object/nmah_1305777",
+    "record": "https://n2t.net/ark:/65665/ng49ca746b2-430b-704b-e053-15f76fa0b4fa",
+    "shard": "https://smithsonian-open-access.s3.amazonaws.com/metadata/edan/nmah/14.txt",
+    "title": "Victor 95 Handheld Electronic Calculator"
+  },
+  "nmah_1400371": {
+    "fields": {
+      "creditLine": [
+        {
+          "content": "Gift of Jonathan A. Titus",
+          "label": "Credit Line"
+        }
+      ],
+      "date": [
+        {
+          "content": "ca 1976",
+          "label": "date made"
+        }
+      ],
+      "identifier": [
+        {
+          "content": "1991.3201.08",
+          "label": "ID Number"
+        },
+        {
+          "content": "1991.3201",
+          "label": "nonaccession number"
+        },
+        {
+          "content": "1991.3201.08",
+          "label": "catalog number"
+        }
+      ],
+      "objectType": [
+        {
+          "content": "sheets, set of",
+          "label": "Object Name"
+        }
+      ]
+    },
+    "imageRights": "Unspecified in this export",
+    "metadata": "CC0",
+    "museum": "National Museum of American History",
+    "museumPage": "https://americanhistory.si.edu/collections/object/nmah_1400371",
+    "record": "https://n2t.net/ark:/65665/ng49ca746ad-55d2-704b-e053-15f76fa0b4fa",
+    "shard": "https://smithsonian-open-access.s3.amazonaws.com/metadata/edan/nmah/db.txt",
+    "title": "M.I.L. MOD8 Documentation"
+  },
+  "nmah_706426": {
+    "fields": {
+      "creditLine": [
+        {
+          "content": "from Susan Horle",
+          "label": "Credit Line"
+        }
+      ],
+      "date": [
+        {
+          "content": "ca 1919",
+          "label": "date made"
+        }
+      ],
+      "identifier": [
+        {
+          "content": "EM.314069",
+          "label": "ID Number"
+        },
+        {
+          "content": "314069",
+          "label": "catalog number"
+        },
+        {
+          "content": "195337",
+          "label": "accession number"
+        }
+      ],
+      "name": [
+        {
+          "content": "Western Electric",
+          "label": "maker"
+        },
+        {
+          "content": "Northern Electric Manufacturing Company",
+          "label": "maker"
+        }
+      ],
+      "objectType": [
+        {
+          "content": "triode",
+          "label": "Object Name"
+        },
+        {
+          "content": "vacuum tube",
+          "label": "Object Name"
+        }
+      ]
+    },
+    "imageRights": "Unspecified in this export",
+    "metadata": "CC0",
+    "museum": "National Museum of American History",
+    "museumPage": "https://americanhistory.si.edu/collections/object/nmah_706426",
+    "record": "https://n2t.net/ark:/65665/ng49ca746a5-44ad-704b-e053-15f76fa0b4fa",
+    "shard": "https://smithsonian-open-access.s3.amazonaws.com/metadata/edan/nmah/c6.txt",
+    "title": "Northern Electric type 215A \"peanut\" vacuum triode"
+  },
+  "nmah_706924": {
+    "fields": {
+      "date": [
+        {
+          "content": "ca 1927",
+          "label": "date made"
+        }
+      ],
+      "identifier": [
+        {
+          "content": "ZZ.RSN80564U05",
+          "label": "ID Number"
+        }
+      ],
+      "name": [
+        {
+          "content": "Northern Electric Manufacturing Company",
+          "label": "maker"
+        }
+      ],
+      "objectType": [
+        {
+          "content": "Electron Tube, Triode",
+          "label": "Object Name"
+        },
+        {
+          "content": "triode",
+          "label": "Object Name"
+        },
+        {
+          "content": "Electron Tube, Triode; Electron Tubes",
+          "label": "Other Terms"
+        }
+      ]
+    },
+    "imageRights": "Unspecified in this export",
+    "metadata": "CC0",
+    "museum": "National Museum of American History",
+    "museumPage": "https://americanhistory.si.edu/collections/object/nmah_706924",
+    "record": "https://n2t.net/ark:/65665/ng49ca746a5-3464-704b-e053-15f76fa0b4fa",
+    "shard": "https://smithsonian-open-access.s3.amazonaws.com/metadata/edan/nmah/33.txt",
+    "title": "Northern Electric type R221D vacuum triode"
+  },
+  "nmah_708851": {
+    "fields": {
+      "creditLine": [
+        {
+          "content": "from Paul G. Watson",
+          "label": "Credit Line"
+        }
+      ],
+      "date": [
+        {
+          "content": "ca 1943",
+          "label": "date made"
+        }
+      ],
+      "identifier": [
+        {
+          "content": "EM.325254",
+          "label": "ID Number"
+        },
+        {
+          "content": "325254",
+          "label": "catalog number"
+        },
+        {
+          "content": "252994",
+          "label": "accession number"
+        }
+      ],
+      "name": [
+        {
+          "content": "GE Canada",
+          "label": "maker"
+        }
+      ],
+      "objectType": [
+        {
+          "content": "Electron Tube Triode",
+          "label": "Object Name"
+        },
+        {
+          "content": "pentode",
+          "label": "Object Name"
+        },
+        {
+          "content": "Electron Tube Triode; Electron Tubes",
+          "label": "Other Terms"
+        }
+      ]
+    },
+    "imageRights": "Unspecified in this export",
+    "metadata": "CC0",
+    "museum": "National Museum of American History",
+    "museumPage": "https://americanhistory.si.edu/collections/object/nmah_708851",
+    "record": "https://n2t.net/ark:/65665/ng49ca746a5-3225-704b-e053-15f76fa0b4fa",
+    "shard": "https://smithsonian-open-access.s3.amazonaws.com/metadata/edan/nmah/c5.txt",
+    "title": "Canadian General Electric type 1A5GT power pentode"
+  }
+}
