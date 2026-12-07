@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. Browse Canadian makers separately by city, compare Ontario computers or trace Canadian radio receivers in Ingenium’s catalogue.
+[From a peanut tube to a BlackBerry](https://coolcode.ca/signalrelics/smithsonian/) — Follow ten Canadian connections through the Smithsonian’s radio, telephone and computing collections. A connection might be the maker, the place of manufacture or the programmer.
 <!-- /coolcode:guide -->
 
 ## Canadian makers
@@ -41,3 +42,5 @@ python3 scripts/build.py
 ```
 
 CI also checks the built project subpath in Chromium. Source files live in `web/`; `dist/` is generated. The monthly collector is `.github/workflows/pages.yml` (`11 9 8 * *`, UTC), with `workflow_dispatch` available and a separate allowlisted schedule guard. The hub registers its catalogue entry, visit ID, repository audit, schedule and freshness probe `data/objects.json` → `checkedAt`; the pinned museum edition is not used as a freshness clock. No Worker API handler or secret is required.
+
+The Smithsonian selection is editorial. For each linked NMAH bulk shard, match content.descriptiveNonRepeating.record_ID, check metadata_usage and media separately, then verify the Canadian connection in the notes. Keep approximate dates. No API key or image mirroring.
