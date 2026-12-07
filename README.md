@@ -4,7 +4,7 @@
 
 <!-- coolcode:guide -->
 Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. Browse Canadian makers separately by city, compare Ontario computers or trace Canadian radio receivers in Ingenium’s catalogue.
-[From a peanut tube to a BlackBerry](https://coolcode.ca/signalrelics/smithsonian/) — Follow ten Canadian connections through the Smithsonian’s radio, telephone and computing collections. A connection might be the maker, the place of manufacture or the programmer.
+From a peanut tube to a BlackBerry — Follow ten Canadian connections through the Smithsonian’s radio, telephone and computing collections. A connection might be the maker, the place of manufacture or the programmer.
 <!-- /coolcode:guide -->
 
 ## Canadian makers
