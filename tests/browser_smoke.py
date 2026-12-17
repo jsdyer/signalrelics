@@ -1,5 +1,7 @@
 """Exercise the built starter at a project subpath in Chromium."""
 from functools import partial
+import os
+import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import shutil
@@ -24,12 +26,27 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.locator(".card").first.wait_for()
+                records = json.loads((ROOT / "dist/data/objects.json").read_bytes())["records"]
+                # Remain compatible with future editions that omit or repair this object.
+                if any(r["id"] == "co8094399" and r.get("sourceYears") == {"from": 1923, "to": 1907}
+                       and r["date"] == "1923-07" for r in records):
+                    page.locator("#query").fill("Bijou")
+                    page.locator("#from").fill("1923")
+                    page.locator("#to").fill("1923")
+                    card = page.locator(".card").filter(has_text="1923-07").first
+                    card.get_by_role("button", name="Inspect", exact=True).click()
+                    assert "Year filters use 1923" in page.locator("#detail").inner_text()
+                    page.locator("#close").click()
+                    page.locator("#from").fill("1907")
+                    page.locator("#to").fill("1907")
+                    assert card.count() == 0
+                    page.locator("#reset").click()
                 page.locator("#query").fill("modem")
                 assert page.locator(".card").count() > 0
                 page.locator(".card").first.get_by_role("button",name="Inspect",exact=True).click()

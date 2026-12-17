@@ -13,6 +13,29 @@ def primary(values):
  return next((text(v.get('value')) for v in rows if v.get('value')), '')
 def year(value):
  return int(value) if re.fullmatch(r'-?\d{1,4}',str(value or '')) else None
+def date_fields(date):
+ """Retain the museum label, but never send a backwards range to the filter."""
+ label = text(date.get('value')) or 'Date not recorded'
+ start, end = year(date.get('from')), year(date.get('to'))
+ result = {'date': label, 'start': start, 'end': end}
+ if start is not None and end is not None and start > end:
+  result['sourceYears'] = {'from': start, 'to': end}
+  # Some labels look like 1923-07. Only index the independently visible
+  # leading year when it agrees with the source's start. Never infer a month.
+  if not re.fullmatch(r'\d{4}(?:-(?:0[1-9]|1[0-2]))?', label) or int(label[:4]) != start:
+   result['start'] = None
+  result['end'] = None
+ return result
+def validate_edition(data):
+ records = data['records']
+ if not 0 < len(records) == data['count'] <= data['scanned'] or len({r['id'] for r in records}) != len(records):
+  raise ValueError('Museum object counts or identities disagree')
+ for r in records:
+  years = r.get('sourceYears', {'from':r['start'], 'to':r['end']})
+  expected = date_fields(dict(years, value=r['date']))
+  if (expected.get('sourceYears') != r.get('sourceYears')
+      or (expected['start'], expected['end']) != (r['start'], r['end'])):
+   raise ValueError('Invalid museum year range: ' + r['id'])
 def iterate(stream):
  """Incremental JSON-array parser with bounded record buffering."""
  decoder=json.JSONDecoder();buf='';started=False;ended=False
@@ -55,7 +78,7 @@ def normalize(raw,collections):
   if not re.fullmatch(r'[A-Za-z0-9_./-]+',path) or '..' in path or path.startswith('/'):continue
   image={'url':'https://coimages.sciencemuseumgroup.org.uk/'+path,'licence':rights[0]['licence'],'licenceUrl':RIGHTS[rights[0]['licence']],'credit':text(m.get('credit',{}).get('value')),'copyright':text(rights[0].get('copyright'))};break
  description=primary(raw.get('description'))
- return {'id':uid,'title':title,'groups':groups,'terms':terms,'date':text(d.get('value')) or 'Date not recorded','start':year(d.get('from')),'end':year(d.get('to')),'makers':[x for x in names('maker') if x],'places':[x for x in names('place') if x],'description':description[:6000],'materials':list(dict.fromkeys(text(v.get('term')) for v in raw.get('physical',[]) if v.get('type')=='material')),'source':'https://collection.sciencemuseumgroup.org.uk/objects/'+uid,'image':image}
+ return {'id':uid,'title':title,'groups':groups,'terms':terms,**date_fields(d),'makers':[x for x in names('maker') if x],'places':[x for x in names('place') if x],'description':description[:6000],'materials':list(dict.fromkeys(text(v.get('term')) for v in raw.get('physical',[]) if v.get('type')=='material')),'source':'https://collection.sciencemuseumgroup.org.uk/objects/'+uid,'image':image}
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--input',type=Path);args=ap.parse_args();config=json.loads((ROOT/'web/config.json').read_text())
  if not config['collections'] or any(not c.get('patterns') for c in config['collections']):raise ValueError('Configure collections and patterns')
@@ -79,6 +102,7 @@ def main():
   if scanned<config['minimumSourceRecords'] or len(records)<20:raise ValueError('Incomplete museum export; previous publication preserved')
   now=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
   result={'schemaVersion':1,'checkedAt':now,'sourceEdition':config['sourceEdition'],'sourceUrl':config['sourceUrl'],'sourceSha256':hashlib.file_digest(archive.open('rb'),'sha256').hexdigest(),'scanned':scanned,'count':len(records),'records':records}
+  validate_edition(result)
   dest=ROOT/'web/data/objects.json';dest.parent.mkdir(parents=True,exist_ok=True);tmp=dest.with_suffix('.tmp');tmp.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n');tmp.replace(dest)
   print(f'Validated {scanned} source objects; retained {len(records)} matching objects from edition {config["sourceEdition"]}')
 if __name__=='__main__':main()

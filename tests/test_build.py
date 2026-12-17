@@ -17,6 +17,15 @@ class BuildTests(unittest.TestCase):
         shutil.copyfile(ROOT / "tool.json", self.root / "tool.json")
         shutil.copyfile(ROOT / "README.md", self.root / "README.md")
 
+    def test_invalid_year_pair_rejected_offline(self):
+        path = self.root / "web/data/objects.json"
+        edition = json.loads(path.read_bytes())
+        row = edition["records"][0]
+        row.update(start=1923, end=1907)
+        path.write_text(json.dumps(edition))
+        with self.assertRaisesRegex(ValueError, "museum year"):
+            build(self.root)
+
     def edit(self, **changes):
         tool = json.loads((self.root / "tool.json").read_text())
         tool.update(changes)

@@ -9,6 +9,7 @@ import tempfile
 from urllib.parse import urlsplit
 
 from canadian_makers import render_makers
+from collect import validate_edition
 from search_metadata import add_search_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,6 +95,7 @@ def build(root=ROOT):
             raise ValueError("Unresolved template placeholder in web/index.html")
         page = add_search_metadata(page, tool)
         index.write_text(page, encoding="utf-8")
+        validate_edition(json.loads((stage / 'data/objects.json').read_bytes()))
         render_makers(stage)
         (stage / ".nojekyll").touch()
         add_tool_navigation(stage)

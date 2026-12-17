@@ -5,7 +5,13 @@ const link=(title,url)=>{const a=el('a',title);a.href=safeExternal(url);a.target
 const button=(title,fn)=>{const b=el('button',title);b.type='button';b.addEventListener('click',fn);return b;};
 function picture(r){const box=el('figure',undefined,'object-image');if(r.image&&safeExternal(r.image.url)){const img=el('img');img.src=r.image.url;img.alt=r.title;img.loading='lazy';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>{img.remove();box.append(el('span','Preview unavailable · open museum record'));},{once:true});box.append(img);}else box.append(el('span','Museum record · no supported preview'));return box;}
 function credit(r){const p=el('p',undefined,'credit');if(r.image){p.append(document.createTextNode(`${r.image.copyright||r.image.credit||'Science Museum Group'} · `),link(r.image.licence,r.image.licenceUrl));}else p.textContent='See the museum record for image rights.';return p;}
-function details(r){const d=el('dl');for(const [name,value]of [['Museum date',r.date],['Maker',r.makers.join('; ')||'Not recorded'],['Place made',r.places.join('; ')||'Not recorded'],['Material',r.materials.join('; ')||'Not recorded'],['Object terms',r.terms.join('; ')],['Museum ID',r.id]])d.append(el('dt',name),el('dd',value));return d;}
+function details(r){const d=el('dl');for(const [name,value]of [['Museum date',r.date],['Maker',r.makers.join('; ')||'Not recorded'],['Place made',r.places.join('; ')||'Not recorded'],['Material',r.materials.join('; ')||'Not recorded'],['Object terms',r.terms.join('; ')],['Museum ID',r.id]])d.append(el('dt',name),el('dd',value));
+ if(r.sourceYears){
+  const note = r.start === null ? 'Year filters exclude this object.' : 'Year filters use ' + r.start + ' from the displayed date.';
+  d.append(el('dt','Year filters'),el('dd','The catalogue lists an end year (' + r.sourceYears.to + ') before its start year (' + r.sourceYears.from + '). ' + note));
+ }
+ return d;
+}
 function inspect(r){$('detail-body').replaceChildren(picture(r),el('h2',r.title),details(r),el('p',r.description),credit(r),link('Read the original museum record',r.source));$('detail').showModal();}
 function save(r){saved.has(r.id)?saved.delete(r.id):saved.add(r.id);try{localStorage.setItem(key,JSON.stringify([...saved]));}catch{$('status').textContent='Browser storage is unavailable. Export your selection to keep it.';}render();}
 function comparison(){const target=$('comparison');target.replaceChildren();for(let i=0;i<2;i++){const r=selected[i];if(!r){target.append(el('p','Choose an object to compare.','empty'));continue;}const card=el('article');card.append(picture(r),el('h3',r.title),details(r),credit(r),link('Museum record',r.source));target.append(card);}}
