@@ -17,6 +17,10 @@ To expand this edition, open a public object page at `https://collections.ingeni
 
 Search any words within the captured collection, choose a category or maker, and refine years. The gallery loads 48 objects at a time; Show more expands it. Inspect shows the original catalogue description, makers, dates and source. Compare keeps two objects side by side. Saved object IDs remain in this browser; CSV exports contain the current filtered selection, including source URLs.
 
+Try the rotary telephone on the cover to find records mentioning both “rotary” and “dial”. Search also accepts a museum ID such as `co8054968`. Inspect opens the selected record. Next and Previous or the left and right arrow keys move through all matching records in order, even beyond the objects loaded into the gallery. Clear an invalid year range before exporting.
+
+Select Compare on a record, change the search and select another. Review comparison opens their museum details and individual image credits. Remove either object to keep the other for the next search. Selecting a third replaces the first. Back to gallery returns to the last choice if it still appears in the results.
+
 No key or install is required. The shared CoolCode visit counter records visits; search terms, saved IDs and comparison choices are not sent to it. Previews load directly from the museum image host. Clearing browser storage clears saved IDs.
 
 ## Sources and coverage

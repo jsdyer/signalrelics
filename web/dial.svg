@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478 265" fill="none">
+  <!-- Printed sweeps and glints on the catalogue cover -->
+  <g stroke-width="11">
+    <path d="M6 155h71C205 155 150 43 269 43h45c66 0 67 75 159 75" stroke="#ed6a45"/>
+    <path d="M6 170h81C210 170 160 58 269 58h45c55 0 67 75 159 75" stroke="#f4b660"/>
+    <path d="M6 185h83C230 185 165 73 269 73h45c40 0 63 75 159 75" stroke="#8bc8b0"/>
+  </g>
+  <path d="M82 47l3 12 13 4-13 3-3 12-3-12-12-3 12-4Zm337 113 4 15 14 4-14 3-4 15-3-15-16-3 16-4ZM369 7l2 8 9 2-9 2-2 9-2-9-9-2 9-2Z" fill="#ffedc5"/>
+  <path d="M127 25v15m-7-7h14m314 32v21m-10-11h21" stroke="#ed8965" stroke-width="3"/>
+  <ellipse cx="247" cy="238" rx="150" ry="12" fill="#1d1221"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Coiled handset cord -->
+    <path d="M132 213C112 238 59 231 55 207C48 173 50 129 117 113" stroke="#331d25" stroke-width="12"/>
+    <path d="M132 213C112 238 59 231 55 207C48 173 50 129 117 113" stroke="#ffc160" stroke-width="5"/>
+    <g stroke="#321e27" stroke-width="3" fill="#f2ab52">
+      <path id="coil" d="M49 180q-6-3-1-7l13-4q7 1 4 7Z"/>
+      <use href="#coil" transform="translate(0 8)"/><use href="#coil" transform="translate(0 16)"/>
+      <use href="#coil" transform="translate(1 24)"/><use href="#coil" transform="translate(3 32)"/>
+    </g>
+    <g stroke="#341e26" stroke-width="4">
+      <!-- Cradle, base and enamel housing -->
+      <path d="M115 206h262v19q0 13-13 13H128q-13 0-13-13Z" fill="#211526"/>
+      <path d="M120 186l32-62 27-12v-34h19l3 22h89l4-22h19v34l27 12 32 62v32H120Z" fill="#e88023"/>
+      <path d="M149 131q4-9 18-9h154q16 0 20 9l36 66q5 13-7 21H121q-12-7-7-21Z" fill="#ffc457"/>
+      <path d="M172 130h32m-43 7-28 50m194-51 26 52" stroke="#fff0af" stroke-width="5"/>
+      <path d="M120 205h251q10 0 10 11v3q0 11-10 11H120q-11 0-11-11v-3q0-11 11-11Z" fill="#e18324"/>
+      <path d="M121 211h247" stroke="#ffda77" stroke-width="5"/>
+      <!-- One-piece receiver with a pair of threaded end caps -->
+      <path d="M99 84q-4-17 19-30 50-26 127-26t128 26q22 12 18 30l-9 35-68-22 2-9q-28-15-71-15t-70 15l2 9-69 22Z" fill="#eda534"/>
+      <path d="M102 78q8-37 143-47 128 5 143 47l-3 16q-23-11-55-19l-4-7q-32-17-81-17t-81 17l-4 7q-40 10-55 19Z" fill="#ffcb5a" stroke="none"/>
+      <path d="M118 67q24-23 110-27m27 0q67 1 103 18" stroke="#fff2af" stroke-width="6"/>
+      <path id="cap" d="M102 92q32-15 68-18l10 22-73 25Z" fill="#f8ac35"/>
+      <use href="#cap" transform="translate(490) scale(-1 1)"/>
+      <path id="lip" d="M103 110q33-15 72-20l6 17q-27 18-72 24Z" fill="#f6be56"/>
+      <use href="#lip" transform="translate(490) scale(-1 1)"/>
+      <path d="M111 114l46-15m221 15-46-15" stroke="#ffeca3"/>
+    </g>
+    <!-- Number plate, ten finger holes and fixed metal stop -->
+    <g transform="translate(245 145) scale(1 .89)">
+      <circle r="83" fill="#d67922"/>
+      <circle r="79" fill="#fff1ce" stroke="#3a2423" stroke-width="4"/>
+      <circle r="61" fill="#25474a" stroke="#492423" stroke-width="3"/>
+      <circle r="34" fill="#fff5d2" stroke="#1e2937" stroke-width="3"/>
+      <circle r="28" stroke="#ce8757" stroke-width="2"/>
+      <g stroke="#142b32" stroke-width="2.5" fill="#ffdea1">
+        <circle id="hole" cy="-47" r="9" transform="rotate(65)"/>
+        <use href="#hole" transform="rotate(-30)"/><use href="#hole" transform="rotate(-60)"/>
+        <use href="#hole" transform="rotate(-90)"/><use href="#hole" transform="rotate(-120)"/>
+        <use href="#hole" transform="rotate(-150)"/><use href="#hole" transform="rotate(-180)"/>
+        <use href="#hole" transform="rotate(-210)"/><use href="#hole" transform="rotate(-240)"/>
+        <use href="#hole" transform="rotate(-270)"/>
+      </g>
+      <g fill="#2e2126" font-family="monospace" font-weight="bold" text-anchor="middle" font-size="14">
+        <text x="63" y="-24">1</text><text x="40" y="-51">2</text>
+        <text x="6" y="-64">3</text><text x="-29" y="-57">4</text>
+        <text x="-56" y="-35">5</text><text x="-69" y="-1">6</text>
+        <text x="-63" y="34">7</text><text x="-39" y="62">8</text>
+        <text x="-6" y="74">9</text><text x="29" y="68">0</text>
+      </g>
+      <path d="m72 5-34 11 4 8 34-6Z" fill="#d4dfd8" stroke="#321e27" stroke-width="2.5"/>
+      <path d="M-20-9h40m-35 18h30" stroke="#b77f58" stroke-width="2"/>
+      <path d="M-15 0h6l3-5 6 10 3-5h12" stroke="#c54c2e" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

@@ -5,3 +5,8 @@ test('new categories are not limited to starter groups',()=>assert.equal(filterR
 test('saved data is validated against known IDs',()=>assert.deepEqual([...loadSaved('["co1","bad"]',new Set(['co1']))],['co1']));
 test('untrusted links and CSV formula inputs are safe',()=>{assert.equal(safeExternal('javascript:alert(1)'),'');assert.equal(safeExternal('https://user:password@example.org'),'');assert.match(csv([{...a,title:'=SUM(1)'}]),/"'=SUM\(1\)"/)});
 test('undated objects sort last without fabricated dates',()=>assert.deepEqual(filterRecords([b,a]).map(r=>r.id),['co1','co2']));
+
+test('a museum ID can be combined with search terms',()=>{
+ assert.deepEqual(filterRecords([a,b],{query:'CO2 telephone'}),[b]);
+ assert.deepEqual(filterRecords([a,b],{query:'co2 modem'}),[]);
+});
