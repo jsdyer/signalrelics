@@ -40,7 +40,7 @@ async function search(value,requestedPage=1){
   }
   busy=true;updateButtons();status.textContent='Searching the Ingenium catalogue…';results.replaceChildren();paging.hidden=true;checked.hidden=true;
   try{
-    const response=await fetch('https://coolcode.ca/api/signalrelics/ingenium',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:cleaned,page:requestedPage}),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(18000)});
+    const response=await fetch('https://coolcode-visitor-api.jeffdyer.workers.dev/api/signalrelics/ingenium',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:cleaned,page:requestedPage}),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(18000)});
     const payload=await response.json();
     if(!response.ok){
       if(response.status===503&&payload?.error?.code==='not_configured') status.textContent='Live Ingenium search is not connected yet. Browse the reviewed collection or visit Ingenium directly.';

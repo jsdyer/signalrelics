@@ -125,7 +125,7 @@ def main():
                     else:
                         route.fulfill(status=200, json={"fetched_at": "2026-12-23T00:00:00Z",
                             "data": {"total": 21, "limit":20, "offset":(body["page"]-1)*20, "records":fixture}})
-                page.route("https://coolcode.ca/api/signalrelics/ingenium", mock_ingenium)
+                page.route("https://coolcode-visitor-api.jeffdyer.workers.dev/api/signalrelics/ingenium", mock_ingenium)
                 page.get_by_role("link", name="Live Ingenium search").click()
                 assert not requests
                 page.get_by_role("button", name="Radio receivers").click()
