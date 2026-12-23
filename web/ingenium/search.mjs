@@ -15,13 +15,13 @@ function dated(record){
 }
 function card(record){
   const node=element('article',undefined,'ingenium-card'), title=element('h3'), link=element('a',record.title);
-  link.href='https://collections.ingenium.ca/en/id/'+encodeURIComponent(record.number)+'/';
+  link.href=record.url;
   title.append(link);node.append(title,element('p',dated(record)));
   const details=element('dl');
   for(const [label,value] of [['Maker',record.maker],['Model',record.model],['Maker location',record.location]]){
     details.append(element('dt',label),element('dd',value||'Not stated'));
   }
-  node.append(details,element('p','Ingenium · '+record.number,'credit'));
+  node.append(details,element('p','Ingenium · artifact '+record.accession+(record.accession!==record.number?' · record '+record.number:''),'credit'));
   return node;
 }
 function normalize(value){
@@ -50,7 +50,7 @@ async function search(value,requestedPage=1){
     }
     const data=payload.data;
     if(!data||!Array.isArray(data.records)||!Number.isSafeInteger(data.total)||data.total<0||data.limit!==20||data.offset!==(requestedPage-1)*20||
-      !data.records.every(r=>r&&typeof r.number==='string'&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(r.number)&&typeof r.title==='string')) throw new Error('Bad response');
+      !data.records.every(r=>r&&typeof r.number==='string'&&/^\d{4}\.\d{1,12}\.\d{1,12}(?:\.\d{1,12})*$/.test(r.number)&&r.number.length<=80&&typeof r.accession==='string'&&r.url==='https://collections.ingenium.ca/en/id/'+encodeURIComponent(r.number)+'/'&&typeof r.title==='string')) throw new Error('Bad response');
     term=cleaned;page=requestedPage;pageCount=Math.min(10,Math.max(1,Math.ceil(data.total/20)));
     status.textContent=data.total&&data.records.length?`${formatter.format(data.total)} catalogue matches for “${term}”. Showing ${formatter.format(data.offset+1)}–${formatter.format(data.offset+data.records.length)}.`:`No objects on this page for “${term}”. Try a broader term.`;
     results.append(...data.records.map(card));

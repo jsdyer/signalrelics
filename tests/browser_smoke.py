@@ -113,7 +113,8 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 # Live source is mocked: test deliberate requests, metadata and attribution,
                 # paging, mobile layout, the unconfigured state, and absence of image fetching.
-                fixture = [{"number": "2001.0307.001", "title": "Receiver, radio",
+                fixture = [{"number": "2001.0307.002", "accession": "2001.0307",
+                            "url": "https://collections.ingenium.ca/en/id/2001.0307.002/", "title": "Receiver, radio",
                             "model": "BAYVIEW 5", "maker": "Example maker", "location": "Kitchener, Canada",
                             "from": 1925, "to": 1925, "qualifier": "circa"}]
                 requests = []
@@ -131,8 +132,9 @@ def main():
                 page.get_by_role("button", name="Radio receivers").click()
                 page.locator(".ingenium-card").wait_for()
                 assert requests[-1] == {"query":"radio receiver","page":1}
-                assert page.locator(".ingenium-card a").get_attribute("href") == "https://collections.ingenium.ca/en/id/2001.0307.001/"
+                assert page.locator(".ingenium-card a").get_attribute("href") == "https://collections.ingenium.ca/en/id/2001.0307.002/"
                 assert "circa 1925" in page.locator(".ingenium-card").inner_text()
+                assert "artifact 2001.0307 · record 2001.0307.002" in page.locator(".ingenium-card").inner_text()
                 page.locator("#next").click()
                 page.wait_for_function("document.querySelector('#page-label').textContent === 'Page 2 of 2'")
                 assert requests[-1]["page"] == 2
