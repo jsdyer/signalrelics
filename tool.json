@@ -17,8 +17,8 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "snapshot",
-    "detail": "Science Museum Group bulk collection metadata, with source-edition dates and individual image licences; checked monthly.",
-    "cadence": "Monthly"
+    "mode": "mixed",
+    "detail": "Science Museum Group bulk collection checked monthly; reviewed Canadian makers and Smithsonian selections; live Ingenium object metadata when configured.",
+    "cadence": "Monthly snapshot; on-demand Ingenium search"
   }
 }

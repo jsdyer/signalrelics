@@ -3,9 +3,13 @@
 [Explore the collection](https://coolcode.ca/signalrelics/): historical modems, computers, terminals, telephones, exchanges, telegraphs, radio equipment and storage hardware from Science Museum Group.
 
 <!-- coolcode:guide -->
-Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. Browse Canadian makers separately by city, compare Ontario computers or trace Canadian radio receivers in Ingenium’s catalogue.
+Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. Search live Ingenium object metadata with attribution and source links, or browse Canadian makers separately by city, compare Ontario computers or trace Canadian radio receivers in Ingenium’s catalogue.
 From a peanut tube to a BlackBerry — Follow ten Canadian connections through the Smithsonian’s radio, telephone and computing collections. A connection might be the maker, the place of manufacture or the programmer.
 <!-- /coolcode:guide -->
+
+## Live Ingenium catalogue
+
+[Search the Ingenium collection](https://coolcode.ca/signalrelics/ingenium/). Ingenium confirmed that Signal Relics may retrieve and display basic object metadata with proper credit and original record links. The live search passes explicit terms through the shared CoolCode Worker; it retrieves 20 object records at a time (maximum ten pages per search). There is no automatic crawling, API-response persistence, image retrieval, or bulk redistribution. The Worker requires the encrypted `INGENIUM_API_TOKEN` secret; without it the page provides a direct catalogue link and the reviewed selection instead. The key must never be placed in the public site or repository.
 
 ## Canadian makers
 

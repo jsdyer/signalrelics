@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search Ingenium's science and technology collection · Signal Relics</title>
+<meta name="description" content="Discover Canadian science and technology artifacts through live Ingenium catalogue metadata, including radios, computers, telephone equipment, makers and model numbers.">
+<link rel="canonical" href="https://coolcode.ca/signalrelics/ingenium/">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="ingenium.css"><script type="module" src="search.mjs"></script>
+</head><body>
+<a class="skip" href="#search">Skip to museum search</a>
+<header><a class="brand" href="../">← Signal Relics</a><nav><a href="../canadian-makers/">Canadian makers</a><a href="https://coolcode.ca/">CoolCode</a></nav></header>
+<main>
+<section class="hero"><div><p class="eyebrow">Signal Relics / Canadian collections</p><h1>Find a piece of <em>technology history.</em></h1><p class="lead">Search Ingenium’s science and technology object catalogue by equipment, maker or model. Follow the accession to its original museum record.</p></div><aside><p class="eyebrow">Explore the collection</p><h2>Ingenium</h2><p>Canada’s Museums of Science and Innovation</p><div class="rule"></div><a href="https://collections.ingenium.ca/en/">Visit the museum catalogue ↗</a></aside></section>
+<section id="search" aria-labelledby="search-title">
+<div class="heading"><h2 id="search-title">Catalogue search</h2></div>
+<form id="search-form"><label for="query">Search object metadata</label><div class="search-row"><input id="query" type="search" maxlength="100" required autocomplete="off" placeholder="e.g. radio receiver, Dynalogic, telephone"><button id="submit" type="submit">Search Ingenium</button></div><p class="search-note">Search terms are sent to Ingenium through CoolCode only when you choose Search or a page. Please enter artifact-related terms, not personal information.</p></form>
+<div class="chips" aria-label="Search ideas"><button type="button" data-query="telephone">Telephones</button><button type="button" data-query="computer">Computers</button><button type="button" data-query="modem">Modems</button><button type="button" data-query="radio receiver">Radio receivers</button><button type="button" data-query="telegraph">Telegraph</button><button type="button" data-query="BlackBerry">BlackBerry</button></div>
+<p id="status" role="status" aria-live="polite">Enter a search or choose a starting point.</p>
+<p id="checked" class="search-note" hidden></p>
+<div id="results" class="ingenium-results" aria-label="Museum object results"></div>
+<nav class="paging" id="paging" aria-label="Result pages" hidden><button id="prev" type="button">← Previous</button><span id="page-label"></span><button id="next" type="button">Next →</button></nav>
+<noscript><p>Live search needs JavaScript. <a href="https://collections.ingenium.ca/en/">Search at Ingenium</a> or <a href="../canadian-makers/">browse our reviewed Canadian makers collection</a>.</p></noscript>
+<p class="fallback"><a href="../canadian-makers/">Browse our reviewed Canadian makers selection</a> · <a href="https://collections.ingenium.ca/en/">Search directly at Ingenium</a></p>
+</section>
+<section class="method"><h2>About this search</h2><div><p><strong>Source:</strong> Ingenium – Canada’s Museums of Science and Innovation. Basic object metadata is displayed with permission. Every result credits Ingenium and links to the original object record. Dates and maker locations follow the catalogue; missing fields are not inferred.</p><p>Search retrieves up to 20 objects per request and allows up to ten pages per query. The complete catalogue is available at Ingenium. This is a live discovery view, not an archived copy. No museum images are retrieved or displayed; check individual rights on the source record.</p><p>CoolCode does not store these searches or results. The gateway uses temporary rate-limiting counters and aggregate operational counts to use the museum service responsibly. <a href="https://coolcode.ca/about/#our-commitments">Our commitments</a>.</p></div></section>
+</main><footer><a href="../">More Signal Relics collections</a><a href="https://github.com/jsdyer/signalrelics">Open-source code</a></footer></body></html>

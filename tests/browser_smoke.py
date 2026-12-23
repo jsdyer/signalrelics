@@ -111,6 +111,39 @@ def main():
                 page.get_by_role("link", name="Ontario computers from Dynalogic and Research in Motion").click()
                 assert "HYPERION PROTOTYPE" in page.locator(".gallery").inner_text()
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                # Live source is mocked: test deliberate requests, metadata and attribution,
+                # paging, mobile layout, the unconfigured state, and absence of image fetching.
+                fixture = [{"number": "2001.0307.001", "title": "Receiver, radio",
+                            "model": "BAYVIEW 5", "maker": "Example maker", "location": "Kitchener, Canada",
+                            "from": 1925, "to": 1925, "qualifier": "circa"}]
+                requests = []
+                def mock_ingenium(route):
+                    body = route.request.post_data_json
+                    requests.append(body)
+                    if body["query"] == "modem":
+                        route.fulfill(status=503, json={"error":{"code":"not_configured"}})
+                    else:
+                        route.fulfill(status=200, json={"fetched_at": "2026-12-23T00:00:00Z",
+                            "data": {"total": 21, "limit":20, "offset":(body["page"]-1)*20, "records":fixture}})
+                page.route("https://coolcode.ca/api/signalrelics/ingenium", mock_ingenium)
+                page.get_by_role("link", name="Live Ingenium search").click()
+                assert not requests
+                page.get_by_role("button", name="Radio receivers").click()
+                page.locator(".ingenium-card").wait_for()
+                assert requests[-1] == {"query":"radio receiver","page":1}
+                assert page.locator(".ingenium-card a").get_attribute("href") == "https://collections.ingenium.ca/en/id/2001.0307.001/"
+                assert "circa 1925" in page.locator(".ingenium-card").inner_text()
+                page.locator("#next").click()
+                page.wait_for_function("document.querySelector('#page-label').textContent === 'Page 2 of 2'")
+                assert requests[-1]["page"] == 2
+                assert page.locator("#next").is_disabled()
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.screenshot(path=str(screenshots / "ingenium-mobile.png"), full_page=True)
+                page.set_viewport_size({"width":1280,"height":900})
+                page.screenshot(path=str(screenshots / "ingenium-desktop.png"), full_page=True)
+                page.get_by_role("button", name="Modems",exact=True).click()
+                page.get_by_text("Live Ingenium search is not connected yet.",exact=False).wait_for()
+                assert page.locator(".ingenium-card").count() == 0
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, details, saved persistence, safe text and mobile layout")

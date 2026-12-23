@@ -51,7 +51,7 @@ def render_makers(stage):
 <a class="skip" href="#objects">Skip to objects</a><header><a class="brand" href="{root}">Signal Relics</a><a href="https://coolcode.ca/">CoolCode.ca</a></header>
 <main><section class="hero"><div><p class="eyebrow">SIGNAL RELICS / INGENIUM</p><h1>{title}</h1><p>{intro}</p></div>
 <aside><strong>{len(rows)}</strong><p>catalogue objects in this selection</p><p>Records reviewed <time>{escape(data['reviewed'])}</time></p></aside></section>
-<section id="objects"><h2>Explore the objects</h2><nav aria-label="Other selections">{nav}</nav>
+<section id="objects"><h2>Explore the objects</h2><nav aria-label="Other selections">{nav}<a href="{root}ingenium/">Live Ingenium search</a></nav>
 <div class="maker-tools" hidden><label>Search this selection<input id="maker-search" type="search" placeholder="Try a model, date or city" autocomplete="off"></label></div>
 <p id="maker-count" role="status">{len(rows)} objects shown.</p><div class="gallery">{''.join(object_card(row) for row in rows)}</div></section>
 <section class="method"><h2>About the records</h2><div><p>Source: Ingenium – Canada’s Museums of Science and Innovation. Each link opens the original catalogue entry. The city identifies the location Ingenium lists for the manufacturer. Final assembly or later use may have taken place elsewhere.</p>
