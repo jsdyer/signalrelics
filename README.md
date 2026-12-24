@@ -3,7 +3,7 @@
 [Explore the collection](https://coolcode.ca/signalrelics/): historical modems, computers, terminals, telephones, exchanges, telegraphs, radio equipment and storage hardware from Science Museum Group.
 
 <!-- coolcode:guide -->
-Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. Search live Ingenium object metadata with attribution and source links, or browse Canadian makers separately by city, compare Ontario computers or trace Canadian radio receivers in Ingenium’s catalogue.
+Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. Search Ingenium by keyword or enter a reviewed record ID such as 2001.0013.001 for the Hyperion prototype. Follow links to related Canadian objects and original museum records.
 From a peanut tube to a BlackBerry — Follow ten Canadian connections through the Smithsonian’s radio, telephone and computing collections. A connection might be the maker, the place of manufacture or the programmer.
 <!-- /coolcode:guide -->
 
@@ -13,9 +13,9 @@ From a peanut tube to a BlackBerry — Follow ten Canadian connections through t
 
 ## Canadian makers
 
-[Browse Ingenium catalogue objects by maker and city](https://coolcode.ca/signalrelics/canadian-makers/). The Ontario computing and Canadian radio selections have permanent pages with results visible before JavaScript loads. The place belongs to the museum’s manufacturer field and may differ from the factory or the object’s later home. Each factual entry credits Ingenium – Canada’s Museums of Science and Innovation and links to its accession. These entries are a reviewed selection, independent of the Science Museum Group bulk refresh.
+[Browse Ingenium catalogue objects by maker and city](https://coolcode.ca/signalrelics/canadian-makers/). The Ontario computing and Canadian radio selections have permanent pages with results visible before JavaScript loads. The place belongs to the museum’s manufacturer field and may differ from the factory or the object’s later home. Each factual entry credits Ingenium – Canada’s Museums of Science and Innovation and links to its accession. Ingenium permits a limited local cache of basic metadata for these searchable pages. This selection is independent of the Science Museum Group bulk refresh.
 
-To expand this edition, open a public object page at `https://collections.ingenium.ca/en/id/<accession>/` and check its title, date, manufacturer, model, city and province against the record. Add those facts to `web/canadian-makers/records.json`, preserve date qualifiers, leave unknown models blank, and update the review date after checking the full selection. The offline build validates accession uniqueness and generates the pages. No image, catalogue description, API key or downloaded museum archive is needed for this selection.
+Try the [Hyperion prototype](https://coolcode.ca/signalrelics/canadian-makers/objects/2001.0013.001/) and the [Hyperion keyboard](https://coolcode.ca/signalrelics/canadian-makers/objects/2001.0014.002/). The reviewed pages show up to three related objects based on shared catalogue fields. Matching a maker, city, date or object type does not establish a physical connection between objects. The Canadian makers filter runs locally. Entering an exact reviewed record ID in the live search also opens a local page without contacting Ingenium. Other live results link to reviewed pages only when the full ID matches, including its final part.
 
 ## Use it
 
@@ -37,7 +37,9 @@ Title, maker and date metadata are CC0. Descriptions and other text are CC BY 4.
 
 ## Expand or customize
 
-Edit `web/config.json`: add any collection ID/label and case-insensitive regular-expression patterns to match object titles and catalogue terms. Update `sourceUrl` and `sourceEdition` together when the museum publishes a newer bulk edition; `minimumSourceRecords` is a safety threshold, not an expected exact count. Filter counts derive from the actual records and accept added groups. The source catalogue is deliberately not queried live by visitors.
+**Ingenium selection.** Open a public object page at `https://collections.ingenium.ca/en/id/<full-record-id>/` and check its title, date, manufacturer, model, city and province against the record. Add those facts to `web/canadian-makers/records.json`, preserve date qualifiers, leave unknown models blank, and update the review date after checking the full selection. Run the checks below and `python3 scripts/build.py`. The build validates full record IDs and creates the profiles, links and sitemap offline. Inspect the new page under `dist/canadian-makers/objects/<full-record-id>/` and publish the reviewed source change through the normal main branch workflow. No image, catalogue description, API key or downloaded museum archive is needed for this selection.
+
+**Science Museum Group.** Edit `web/config.json`: add any collection ID/label and case-insensitive regular-expression patterns to match object titles and catalogue terms. Update `sourceUrl` and `sourceEdition` together when the museum publishes a newer bulk edition; `minimumSourceRecords` is a safety threshold, not an expected exact count. Filter counts derive from the actual records and accept added groups. The source catalogue is deliberately not queried live by visitors.
 
 Run **Actions → Signal Relics · Check and publish → Run workflow** with **Refresh museum collection** enabled. The workflow downloads one bulk archive, streams it with bounded buffering, validates structure and row coverage, tests/builds, then commits and deploys the small normalized collection. Existing snapshots are retained in Git history. If any validation fails, the previous publication remains available. The first push collects if no saved data exists; later normal pushes build offline. A monthly scheduled refresh checks the configured edition; changing the source edition is explicit so an unexpected upstream file cannot silently change coverage.
 

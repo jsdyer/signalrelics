@@ -4,6 +4,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from xml.etree import ElementTree
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build import ROOT, build, metadata
 
@@ -72,6 +73,42 @@ class BuildTests(unittest.TestCase):
         radios = (pages / "radio-receivers/index.html").read_text()
         self.assertIn("Radio Systems of Winnipeg", radios)
         self.assertNotIn("Blackberry Playbook", radios)
+
+        profile = (pages / "objects/2000.9999.001/index.html").read_text()
+        self.assertIn("&lt;test&gt;", profile)
+        self.assertNotIn("<test>", profile)
+        self.assertIn('href="../objects/2000.9999.001/"', computers)
+        self.assertIn('href="../objects/2000.9999.001/"', radios)
+
+    def test_reviewed_profiles_keep_full_ids_and_current_source_links(self):
+        build(self.root)
+        site = self.root / "dist"
+        base = site / "canadian-makers"
+        data = json.loads((base / "records.json").read_text())
+        index = (base / "index.html").read_text()
+        live = (site / "ingenium/index.html").read_text()
+        ids = [obj["id"] for obj in data["objects"]]
+        self.assertIn('data-reviewed="' + " ".join(ids) + '"', live)
+        urls = [loc.text for loc in ElementTree.parse(site / "sitemap.xml").iterfind(".//{*}loc")]
+        self.assertEqual(len(set(urls)), len(urls))
+        for number in ids:
+            path = f"objects/{number}/"
+            url = "https://coolcode.ca/signalrelics/canadian-makers/" + path
+            original = f'https://collections.ingenium.ca/en/id/{number}/'
+            self.assertIn(url, urls)
+            self.assertIn(f'href="{path}"', index)
+            self.assertIn(f'href="{original}"', index)
+            profile = (base / path / "index.html").read_text()
+            self.assertIn(f'rel="canonical" href="{url}"', profile)
+            self.assertIn(f'href="{original}"', profile)
+            self.assertIn("Ingenium – Canada’s Museums of Science and Innovation", profile)
+            self.assertIn(data["reviewed"], profile)
+            self.assertNotIn(f'href="../../{path}"', profile)
+            self.assertNotIn("<img", profile)
+        hyperion = (base / "objects/2001.0013.001/index.html").read_text()
+        self.assertIn('href="../../objects/2001.0014.002/"', hyperion)
+        self.assertIn("Dynalogic Info-Tech Corp.", hyperion)
+        self.assertIn("1937–1957", (base / "objects/1970.1527.001/index.html").read_text())
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

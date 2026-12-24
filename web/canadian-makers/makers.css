@@ -2,3 +2,18 @@
 .maker-tools { max-width: 32rem; margin-top: 1.5rem; }
 .maker-object { padding: 1.1rem; border: 1px solid #c7d5d4; border-radius: 5px; background: white; overflow-wrap: anywhere; }
 .maker-object p { margin: .4rem 0; }
+.maker-object:target { outline: 3px solid var(--accent); scroll-margin-block: 2rem; }
+.maker-object .credit { margin-top: 1rem; font-size: .85rem; }
+.maker-object .match { color: #90401f; font-size: .9rem; font-weight: 600; }
+.profile { overflow-wrap: anywhere; padding-block: clamp(2rem, 5vw, 4rem); }
+.profile h1 { font-size: clamp(2rem, 4.3vw, 4.5rem); text-wrap: balance; }
+.profile .byline { color: #efba87; font-size: 1.2rem; }
+.profile dl { grid-template-columns: auto 1fr; gap: .6rem 1rem; }
+.profile dd { font-variant-numeric: tabular-nums; }
+.profile .muted { margin-bottom: 0; }
+.related { margin-top: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+#object .method { background: #dfeae8; overflow-wrap: anywhere; }
+@media (max-width: 750px) {
+  .profile { gap: 1rem; }
+  .profile dl { grid-template-columns: minmax(6rem, 38%) 1fr; }
+}

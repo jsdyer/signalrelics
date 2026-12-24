@@ -1,6 +1,8 @@
 const $=id=>document.getElementById(id);
 const form=$('search-form'), query=$('query'), status=$('status'), checked=$('checked'), results=$('results');
 const paging=$('paging'), prev=$('prev'), next=$('next'), submit=$('submit');
+const reviewed = new Set((results.dataset.reviewed || '').split(' ').filter(Boolean));
+const profileURL = number => '../canadian-makers/objects/'+number+'/';
 let term='', page=1, busy=false, pageCount=1;
 const formatter=new Intl.NumberFormat('en-CA');
 function element(tag,text,className){
@@ -22,6 +24,11 @@ function card(record){
     details.append(element('dt',label),element('dd',value||'Not stated'));
   }
   node.append(details,element('p','Ingenium · artifact '+record.accession+(record.accession!==record.number?' · record '+record.number:''),'credit'));
+  if(reviewed.has(record.number)){
+    const local=element('a','Explore related objects');
+    local.href=profileURL(record.number);
+    node.append(local);
+  }
   return node;
 }
 function normalize(value){
@@ -35,6 +42,15 @@ function updateButtons(){
 async function search(value,requestedPage=1){
   if(busy)return;
   const cleaned=normalize(value);
+  if(reviewed.has(cleaned)){
+    location.assign(profileURL(cleaned));
+    return;
+  }
+  if(/^\d{4}\.\d+\.\d+$/.test(cleaned)){
+    status.textContent='This record ID is outside the reviewed selection. Search by maker or model, or check the full catalogue at Ingenium.';
+    results.replaceChildren();paging.hidden=true;checked.hidden=true;
+    return;
+  }
   if(cleaned.length<2||cleaned.length>100||!/^[\p{L}\p{N}]+(?: [\p{L}\p{N}]+)*$/u.test(cleaned)){
     status.textContent='Enter 2–100 letters, numbers and spaces. Hyphens and apostrophes are treated as spaces.'; return;
   }

@@ -111,6 +111,14 @@ def main():
                 page.get_by_role("link", name="Ontario computers from Dynalogic and Research in Motion").click()
                 assert "HYPERION PROTOTYPE" in page.locator(".gallery").inner_text()
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.locator("#maker-search").fill("2001.0013.001")
+                page.locator(".maker-object:visible h3 a").click()
+                assert page.locator("h1").inner_text() == "HYPERION PROTOTYPE"
+                assert page.locator("a.button").get_attribute("href") == "https://collections.ingenium.ca/en/id/2001.0013.001/"
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.locator(".related h3 a").filter(has_text="Keyboard").click()
+                assert "/objects/2001.0014.002/" in page.url
+                assert "Dynalogic Info-Tech Corp." in page.locator(".profile").inner_text()
                 # Live source is mocked: test deliberate requests, metadata and attribution,
                 # paging, mobile layout, the unconfigured state, and absence of image fetching.
                 fixture = [{"number": "2001.0307.002", "accession": "2001.0307",
@@ -135,9 +143,13 @@ def main():
                 assert page.locator(".ingenium-card a").get_attribute("href") == "https://collections.ingenium.ca/en/id/2001.0307.002/"
                 assert "circa 1925" in page.locator(".ingenium-card").inner_text()
                 assert "artifact 2001.0307 · record 2001.0307.002" in page.locator(".ingenium-card").inner_text()
+                # The same artifact prefix with a different part has no reviewed link.
+                assert page.locator(".ingenium-card a").count() == 1
+                fixture[0].update(number="2001.0307.001", url="https://collections.ingenium.ca/en/id/2001.0307.001/")
                 page.locator("#next").click()
                 page.wait_for_function("document.querySelector('#page-label').textContent === 'Page 2 of 2'")
                 assert requests[-1]["page"] == 2
+                assert page.get_by_role("link", name="Explore related objects").get_attribute("href") == "../canadian-makers/objects/2001.0307.001/"
                 assert page.locator("#next").is_disabled()
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "ingenium-mobile.png"), full_page=True)
@@ -146,6 +158,14 @@ def main():
                 page.get_by_role("button", name="Modems",exact=True).click()
                 page.get_by_text("Live Ingenium search is not connected yet.",exact=False).wait_for()
                 assert page.locator(".ingenium-card").count() == 0
+                previous_queries = len(requests)
+                page.locator("#query").fill("2001.0307.002")
+                page.locator("#submit").click()
+                page.get_by_text("outside the reviewed selection", exact=False).wait_for()
+                page.locator("#query").fill("2001.0013.001")
+                page.locator("#submit").click()
+                page.wait_for_url("**/objects/2001.0013.001/")
+                assert len(requests) == previous_queries
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, details, saved persistence, safe text and mobile layout")
