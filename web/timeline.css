@@ -1,0 +1,140 @@
+/* The game shares the collection’s desktop palette and works without image hosts. */
+body>header {padding-block:.55rem;flex-wrap:wrap}
+main .hero{grid-template-columns:minmax(0,1fr) auto;gap:1rem;padding-block:.8rem}
+main .hero h1{font-size:clamp(2.35rem,4.4vw,3.4rem);margin:0}
+main .hero .lead{font-size:1rem;margin:.2rem 0}
+main .hero [data-coolcode-commitments]{font-size:.82rem;margin:0}
+main .hero .phone{width:clamp(10rem,17vw,14rem)}
+.hero #rotary span{background:var(--ink);padding:0 .4rem}
+#edition{color:#614852;margin:.5rem 0}
+main>#relic-game {
+  padding:1rem var(--gutter) .8rem;
+  background:linear-gradient(#32202b 0 6rem,#eddfc6 6rem);
+  --dark:#352333;
+  --deep:#154542;
+}
+#machine,#relic-evidence{max-width:65rem;margin-inline:auto;padding:clamp(.8rem,1.75vw,1.35rem);background:#fff9eb;
+  border:2px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 #3523332b}
+#relic-game :focus-visible{outline:3px solid #9a3915;outline-offset:3px}
+#machine :is(h2,p):focus {outline:none}
+#round-title {font-size:clamp(1.65rem,3.2vw,2.5rem);letter-spacing:-.045em;scroll-margin-top:1rem}
+.relic-head {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+#score {font:var(--label);color:#65392a;font-size:.9rem}
+#clue {margin:.25rem 0 .7rem;color:#664f4d;line-height:1.3}
+#contest {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+#machine .artifact {
+  --sky:#abe9d9;--sun:#ffe28f;--ground:#58b39e;
+  background:var(--deep);color:white;padding:0;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;
+  border:2px solid var(--dark);border-radius:11px;
+  overflow:hidden;min-width:0;align-items:center;text-align:left;
+  box-shadow:0 3px 0 var(--dark);
+}
+#machine #relic-right{--sky:#ffcf98;--sun:#fff2be;--ground:#e89456;background:#653044}
+#contest .stage{
+  display:grid;place-items:center;grid-column:1/-1;align-self:stretch;isolation:isolate;
+  background:linear-gradient(transparent 76%,var(--ground) 76%),repeating-linear-gradient(0deg,#fff2 0px 1px,transparent 1px 5px),var(--sky);
+  position:relative;overflow:hidden;
+}
+.stage:before,.stage:after{content:'';position:absolute;z-index:-1}
+.stage:before{width:9rem;aspect-ratio:1;left:16%;top:6%;background:var(--sun);border-radius:50%}
+.stage:after{width:58%;bottom:6%;height:15%;background:#23143333;border-radius:50%}
+#contest svg{width:100%;height:clamp(8rem,15vw,12rem);overflow:visible}
+.model{padding:.65rem .8rem;font-size:clamp(1rem,1.75vw,1.22rem);line-height:1.18;text-wrap:balance;overflow-wrap:anywhere}
+.choose{background:#ffffff1f;font:bold .86rem/1.1 ui-monospace,monospace;
+  padding:.4rem;margin:.45rem .55rem .45rem 0;border-radius:.35rem;max-width:10em;overflow-wrap:anywhere}
+.answered .artifact {cursor:default}
+.answered .choose {font-size:1.38rem}
+.answered .earlier .choose {color:var(--dark);background:#ffdc76}
+.earlier .choose:before {content:'✓ ';font-family:system-ui}
+#guess-row,#round-controls,.evidence-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.55rem}
+#guess-row{margin:.8rem 0 .6rem}
+#guess-row button,#inspect-pair,#replay-round{background:none;color:var(--deep);text-decoration:underline;text-underline-offset:3px;border:0}
+#machine #same {border:1px solid #986552;text-decoration:none;background:#fff9e7}
+#machine #same:hover,#inspect-pair:hover,#guess-row button:hover,#replay-round:hover {background:#ffe3a6}
+#date-strip{display:flex;align-items:center;gap:.55rem;margin:.95rem 0 .15rem;letter-spacing:-.03em;font-size:1rem;font-weight:700;color:#724633}
+#apart {font:700 1.4rem/1.18 Georgia,serif;color:var(--ink)}
+.years-line{height:.8rem;flex:1;background:repeating-linear-gradient(to right,#b2805d 0 2px,transparent 2px 11px);position:relative}
+.years-line i{display:block;height:2px;background:#7d4934;position:relative;top:calc(50% - 1px)}
+#verdict{text-align:center;margin:.3rem auto .1rem;line-height:1.3;font-weight:650;overflow-wrap:anywhere}
+#citations{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;align-items:center;justify-content:center;margin-bottom:.46rem}
+#citations a{color:#195856;font:var(--label);padding:.4rem .1rem}
+#round-controls{padding-top:.8rem;border-top:1px solid #c3b29a}
+#round-controls button{font-size:.94rem}
+#machine #new-round,#start-custom{background:var(--dark);color:#fff8df;border-color:var(--dark)}
+#machine #new-round:hover,#start-custom:hover{color:var(--dark);background:#ffcc78}
+#game-note:not(:empty){margin-top:.68rem;text-align:center;font-weight:bold}
+.evidence-row{max-width:65rem;margin:.55rem auto 0;justify-content:space-between;color:#493141;font-size:.85rem}
+.evidence-row span{flex:1 1 22rem}
+#copy-fallback{width:100%}
+#object-chooser{margin-top:.75rem}
+#choice-hint{margin:.5rem 0}
+.custom-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.custom-pair div,.custom-pair label{min-width:0;display:grid;gap:.35rem}
+.custom-pair label{font-weight:650;grid-template-columns:minmax(0,1fr)}
+.custom-pair input,.custom-pair select{min-width:0;width:100%;max-width:100%}
+.custom-pair select{overflow:hidden;text-overflow:ellipsis}
+#start-custom{margin:.8rem .5rem 0 0}
+#relic-evidence{margin-top:1rem}
+#evidence-heading{font-weight:bold}
+#museum-files{grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere}
+#museum-files article{min-width:0}
+#prototype{display:block;margin:.7rem 0}
+#back-to-game{margin-top:1rem}
+@media (prefers-reduced-motion:no-preference){
+  .artifact svg {transition:transform .22s}
+  #machine:not(.answered) .artifact:hover svg{transform:translateY(-4px)}
+  .answered .earlier svg{animation:lift .6s ease-out}
+  @keyframes lift {35%{transform:translateY(-6px) rotate(-4deg)}75%{transform:translateY(-2px) rotate(2deg)}}
+  .years-line i {animation:rule .75s ease-out}
+  @keyframes rule {from{transform:scaleX(0)}}
+}
+@media(max-width:880px){
+  .model{padding-inline:.55rem;font-size:1rem}
+  #round-controls button {font-size:.88rem;padding:.42rem .65rem}
+}
+@media(max-width:730px){
+  main .hero{padding-block:.7rem;gap:.4rem;grid-template-columns:minmax(0,1fr) 6.4rem}
+  main .hero .cover{display:block}
+  main .hero .phone{grid-column:2;grid-row:1;width:6.4rem;height:5.6rem}
+  main .hero h1{font-size:clamp(1.9rem,8vw,2.45rem)}
+  main .hero h1 em{display:inline}
+  main .hero .lead{font-size:.9rem;line-height:1.25}
+  main .hero [data-coolcode-commitments]{font-size:.74rem}
+  main .hero #rotary span{font-size:.65rem;line-height:1.1;padding:0}
+  main>#relic-game {padding-inline:max(.6rem,3vw);padding-block:.4rem .8rem}
+  #machine{padding:.65rem;border-radius:13px}
+  #contest {gap:.6rem}
+  #machine .artifact{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;text-align:center}
+  #contest svg{height:clamp(5.4rem,25vw,8rem)}
+  .stage:before {width:62%}
+  .model{padding:.4rem .28rem .2rem;font-size:clamp(.92rem,3.9vw,1rem)}
+  .choose{padding:.24rem .38rem;margin:0 auto .38rem;font-size:.78rem}
+  .answered .choose{font-size:1.1rem}
+  #round-title{font-size:clamp(1.24rem,5.7vw,1.8rem)}
+  #score{font-size:.71rem;max-width:9ch;text-align:right;line-height:1.15}
+  #clue{font-size:.9rem;margin:.25rem 0 .5rem}
+  #guess-row {margin:.65rem 0 .38rem}
+  #round-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;padding-top:.6rem}
+  #round-controls button {padding:.4rem .25rem}
+  #replay-round {grid-column:1/-1}
+  #guess-row button{font-size:.9rem;padding:.4rem .6rem}
+  #verdict {font-size:.92rem}
+  #date-strip{font-size:.87rem;gap:.35rem}
+  #apart{font-size:1.15rem}
+  #citations{gap:.46rem;margin-bottom:.3rem}
+  #citations a{font-size:.73rem;padding:.6rem .12rem}
+  .evidence-row{gap:.4rem;line-height:1.35;margin:.75rem .3rem 0}
+  #inspect-pair{order:-1;padding:0}
+  #museum-files,.custom-pair{grid-template-columns:minmax(0,1fr)}
+  .custom-pair{gap:1rem}
+  #game-note,#pair-error{font-size:.88rem}
+}
+@media(forced-colors:active){
+  #machine .artifact{border:2px solid ButtonText}
+  #machine .earlier{outline:3px dashed Highlight;outline-offset:1px}
+}
+@media print{
+  #guess-row,#round-controls,#object-chooser,#inspect-pair,.hero .phone {display:none}
+  #machine{break-inside:avoid}
+}

@@ -1,7 +1,7 @@
 {
   "id": "signalrelics",
   "title": "Signal Relics",
-  "description": "Explore historical modems, computers, telephones and radio equipment through museum records, dates, makers and image rights.",
+  "description": "Which gadget came first? Guess the earlier museum date, then compare historic computers, phones, radios and more in the catalogue.",
   "category": "media",
   "tags": [
     "museum",
@@ -9,7 +9,12 @@
     "telephones",
     "radio",
     "history",
-    "modems"
+    "modems",
+    "technology quiz",
+    "Canadian computers",
+    "Hyperion",
+    "Macintosh",
+    "which came first"
   ],
   "icon": "radio-tower",
   "url": "/signalrelics/",

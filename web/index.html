@@ -1,16 +1,86 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#352331"><title>Historic modems, computers and communications equipment · CoolCode</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./dial.css"><script type="module" src="./app.mjs?v=2"></script>{{VISIT_COUNTER}}</head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#352331"><title>Which gadget came first? Explore museum technology records · CoolCode</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./dial.css"><link rel="stylesheet" href="./timeline.css"><script type="module" src="./app.mjs?v=3"></script>{{VISIT_COUNTER}}</head><body>
 <a class="skip" href="#explore">Skip to objects</a><header><a class="brand" href="https://coolcode.ca/">← CoolCode</a><nav><a href="#method">Sources & rights</a><a href="{{SOURCE_URL}}">GitHub</a></nav></header>
 <main>
 <section class="hero">
   <div class="cover">
-    <p class="eyebrow">Communications &amp; computing</p>
+
     <h1>Signal <em>Relics</em></h1>
-    <p class="lead">Browse <strong id="total">the</strong> radios, telegraph keys, terminals and more in the Science Museum Group catalogue.</p>
-    <p class="edition" id="edition">Loading the museum capture…</p>
+    <p class="lead">Test your tech history or <a href="#explore">browse <strong id="total">the</strong> objects ↓</a>.</p>
+    <p data-coolcode-commitments>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></p>
+
   </div>
   <div class="phone">
     <button hidden id="rotary" type="button"><span>Find rotary dials</span></button>
   </div>
+</section>
+<section id="relic-game" hidden aria-labelledby="round-title">
+  <div id="machine">
+    <div class="relic-head">
+      <h2 id="round-title" tabindex="-1">Which came first?</h2>
+      <span id="score"></span>
+    </div>
+    <p id="clue">Pick the object with the earlier museum date.</p>
+    <div id="contest" role="group" aria-label="Museum objects">
+      <button id="relic-left" class="artifact">
+        <span class="stage">
+          <svg viewBox="0 0 240 140" aria-hidden="true"><use></use></svg>
+        </span>
+        <span class="model"></span><span class="choose"></span>
+      </button>
+      <button id="relic-right" class="artifact">
+        <span class="stage">
+          <svg viewBox="0 0 240 140" aria-hidden="true"><use></use></svg>
+        </span>
+        <span class="model"></span><span class="choose"></span>
+      </button>
+    </div>
+    <div id="guess-row">
+      <button id="same">Same year</button>
+      <button id="reveal-dates">Show dates</button>
+    </div>
+    <div id="solution" hidden>
+      <div id="date-strip" aria-hidden="true">
+        <span id="start-date"></span>
+        <div class="years-line"><i></i></div>
+        <strong id="apart"></strong>
+        <div class="years-line"><i></i></div>
+        <span id="end-date"></span>
+      </div>
+      <p id="verdict" tabindex="-1" role="status"></p>
+      <div id="citations">
+        <a target="_blank" rel="noopener noreferrer"></a>
+        <a target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </div>
+    <div id="round-controls">
+      <button id="new-round">Next pair →</button>
+      <button id="surprise">Shuffle</button>
+      <button id="customize" aria-controls="object-chooser" aria-expanded="false">Pick two</button>
+      <button id="share-pair">Copy link</button>
+      <button id="replay-round" hidden>Guess again</button>
+    </div>
+    <div id="game-note" role="status"></div>
+    <input id="copy-fallback" aria-label="Game link" readonly hidden>
+    <form id="object-chooser" hidden>
+      <p id="choice-hint"></p>
+      <div class="custom-pair">
+        <div><label>Search for A<input id="term-a" type="search" placeholder="Name, maker or ID"></label><label>Object A<select id="object-a" required></select></label></div>
+        <div><label>Search for B<input id="term-b" type="search" placeholder="Name, maker or ID"></label><label>Object B<select id="object-b" required></select></label></div>
+      </div>
+      <button id="start-custom">Play this pair</button>
+      <span role="status" id="pair-error"></span>
+    </form>
+  </div>
+  <div class="evidence-row">
+    <span>Science Museum Group · Catalogue dates can differ from invention dates. Illustrations are symbolic.</span>
+    <button id="inspect-pair" aria-controls="relic-evidence" aria-expanded="false" hidden>Inspect both records ↓</button>
+  </div>
+  <aside id="relic-evidence" hidden>
+    <h3 tabindex="-1" id="evidence-heading">Inside the museum records</h3>
+    <div id="museum-files" class="comparison"></div>
+    <a id="prototype" href="./canadian-makers/objects/2001.0013.001/">See the related 1982 Hyperion prototype in Ingenium’s collection →</a>
+    <button id="back-to-game">Back to game ↑</button>
+  </aside>
 </section>
 <nav class="shelves" aria-label="Collection shortcuts">
   <a href="#explore"><span>Explore the collection ↓</span><span>Browse objects</span></a>
@@ -23,6 +93,7 @@
     <h2 id="catalogue">Object catalogue</h2>
     <button id="saved-toggle" aria-pressed="false">My saved objects <span id="saved-count">0</span></button>
   </div>
+  <p class="edition" id="edition">Loading the museum capture…</p>
   <div class="filters"><label>Search objects<input id="query" type="search" placeholder="Hayes, rotary dial, museum ID…"></label><label>From year<input id="from" type="number" min="-9999" max="9999" placeholder="Any"></label><label>To year<input id="to" type="number" min="-9999" max="9999" placeholder="Any"></label><label>Maker<select id="maker"><option value="">Any maker</option></select></label><label>Order<select id="sort"><option value="oldest">Oldest dated first</option><option value="newest">Newest dated first</option><option value="title">Title A–Z</option></select></label></div>
   <div id="groups" role="group" class="chips" aria-label="Object collections"></div>
   <div class="toolbar"><p id="status" role="status">Loading objects…</p><button id="reset">Reset filters</button><button id="export">Export all matches (CSV)</button></div>
@@ -44,8 +115,8 @@
   <button id="more" hidden>Show more objects</button>
 </section>
 <section class="maker-stop"><h2>Canadian makers</h2><div><p>Find the radios, telephones and computers connected to Canadian cities in Ingenium’s collection, including an Ottawa Hyperion prototype and a Waterloo BlackBerry PlayBook.</p><a href="./canadian-makers/">Open the Canadian collection →</a></div></section>
-<aside class="about"><p data-coolcode-commitments>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></p></aside>
-<section id="method" class="method"><h2>Keep the original context.</h2><div><h3>A dated selection from a larger catalogue</h3><p>Title and object-type matches select records from the museum's published bulk export. Search operates across this captured selection; it is not a live search of every museum object. Missing dates and makers remain unknown. The source edition and our last check are different dates.</p><h3>Images have their own rights</h3><p>Small images are shown only when that individual media file has a recognized licence. Most are noncommercial Creative Commons images, with credit and licence beside each item. Metadata is not permission to reuse every image. Open the museum record to check the current terms before reuse. We do not harvest high-resolution or IIIF images.</p><h3>Your saved objects</h3><p>Saved object IDs stay in this browser. Search and comparison happen locally. Museum image hosts receive normal image requests; the shared CoolCode visit counter measures visits without receiving your search text or saved list.</p><p>Metadata titles, makers and dates: CC0. Descriptions and other text: CC BY 4.0, © The Board of Trustees of the Science Museum. <a href="https://coimages.sciencemuseumgroup.org.uk/datasets/index.html">Source datasets and individual image terms</a>.</p><p>Continue your trail: <a href="https://coolcode.ca/manualshelf/">Manual Shelf</a> · <a href="https://coolcode.ca/freenet-echo/">Freenet Echo</a> · <a href="https://coolcode.ca/bookgraveyard/">Book Graveyard</a>.</p></div></section></main><footer><a href="https://coolcode.ca/">More CoolCode tools</a><span>{{TITLE}} · {{TOOL_ID}}</span>{{ISSUE_LINK}}</footer><dialog id="detail" aria-labelledby="object-title">
+
+<section id="method" class="method"><h2>Keep the original context.</h2><div><h3>A dated selection from a larger catalogue</h3><p>The game uses the single-year records in this edition. Clues shorten some titles and hide dates. The drawings represent categories. Open the two records to check each object’s date, unabridged title, maker and available image. Each pair scores on its first guess in this tab. Shared game links carry two public object IDs and a question or answer view. Your guesses and score stay in the tab.</p><p>Title and object-type matches select records from the museum's published bulk export. Search operates across this captured selection; it is not a live search of every museum object. Missing dates and makers remain unknown. The source edition and our last check are different dates.</p><h3>Images have their own rights</h3><p>Small images are shown only when that individual media file has a recognized licence. Most are noncommercial Creative Commons images, with credit and licence beside each item. Metadata is not permission to reuse every image. Open the museum record to check the current terms before reuse. We do not harvest high-resolution or IIIF images.</p><h3>Your saved objects</h3><p>Saved object IDs stay in this browser. Search and comparison happen locally. Museum image hosts receive normal image requests; the shared CoolCode visit counter measures visits without receiving your search text or saved list.</p><p>Metadata titles, makers and dates: CC0. Descriptions and other text: CC BY 4.0, © The Board of Trustees of the Science Museum. <a href="https://coimages.sciencemuseumgroup.org.uk/datasets/index.html">Source datasets and individual image terms</a>.</p><p>Continue your trail: <a href="https://coolcode.ca/manualshelf/">Manual Shelf</a> · <a href="https://coolcode.ca/freenet-echo/">Freenet Echo</a> · <a href="https://coolcode.ca/bookgraveyard/">Book Graveyard</a>.</p></div></section></main><footer><a href="https://coolcode.ca/">More CoolCode tools</a><span>{{TITLE}} · {{TOOL_ID}}</span>{{ISSUE_LINK}}</footer><dialog id="detail" aria-labelledby="object-title">
 <div class="dial-strip">
   <button id="previous" aria-label="Previous object">← Prev</button>
   <span id="position" role="status"></span>

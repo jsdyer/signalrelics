@@ -1,3 +1,4 @@
+import {mountGame} from './timeline.mjs';
 import {filterRecords,csv,loadSaved,safeExternal} from './model.mjs?v=2';
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const key='coolcode:signalrelics:saved:v1';let data,config,group='',saved=new Set(),savedOnly=false,selected=[],limit=48,visible=[];
@@ -227,4 +228,5 @@ try{
  chips();
  comparison();
  render();
+ mountGame(data,config,{el,link,picture,details,credit});
 }catch(e){$('status').textContent='The collection could not load. Please reload or open the source repository.';}

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140">
+  <!-- Original simplified illustrations. Category symbols do not reproduce the museum photographs. -->
+  <symbol id="portable" viewBox="0 0 240 140">
+    <g stroke="#382932" stroke-width="3.2" stroke-linejoin="round">
+      <path fill="#ac987b" d="M30 34l21-14h141l15 8v64l-20 12H30Z"/>
+      <path fill="#fef0c7" d="M30 34l21-14h141l-18 14z"/>
+      <rect x="26" y="32" width="156" height="73" rx="7" fill="#ecd7a8"/>
+      <rect x="34" y="41" width="75" height="53" rx="6" fill="#8d795e"/>
+      <rect x="39" y="46" width="65" height="43" rx="7" fill="#233c40"/>
+      <path d="M118 44h55v45h-55z" fill="#8d795e"/>
+      <path d="M118 66h55M123 53h46m-46 23h46"/>
+      <path d="m34 100-14 20v7h155v-8l-9-19Z" fill="#c6b491"/>
+      <path d="m34 100-14 20h155l-9-19Z" fill="#fff0c8"/>
+    </g>
+    <path d="M50 57l5 4-5 4m10 0h12" fill="none" stroke="#8afbba" stroke-width="3"/>
+    <path stroke="#554338" stroke-width="3.2" stroke-dasharray="7 2" d="M39 105h121m-124 5h126m-131 5h126"/>
+    <path stroke="#554338" stroke-width="3" d="M72 115h41m75-69 13-8m-13 14 13-8m-13 14 13-8m-13 14 13-8m-13 14 13-8m-13 14 13-8"/>
+    <path stroke="#a24928" stroke-width="3" d="M120 95h17"/>
+    <path fill="#fcbe4b" d="M127 58h6v4h-6zm0 23h6v4h-6z"/>
+  </symbol>
+  <symbol id="desktop" viewBox="0 0 240 140">
+    <g stroke="#392932" stroke-width="3.2" stroke-linejoin="round">
+      <path d="M70 19l20-11h85l11 9v77l-16 9H73Z" fill="#b5a183"/>
+      <path d="M70 19l20-11h85l-14 11Z" fill="#fff2cd"/>
+      <rect x="67" y="17" width="99" height="89" rx="6" fill="#f1dbb6"/>
+      <rect x="77" y="25" width="78" height="54" rx="7" fill="#978570"/>
+      <rect x="82" y="30" width="68" height="44" rx="6" fill="#2f444b"/>
+      <path d="M108 90h41m-6 5h6m-69-5h6"/>
+      <path d="M59 101h97l14 20v6H41v-6Z" fill="#b9a386"/>
+      <path d="M59 101h97l14 20H41Z" fill="#fff0cb"/>
+      <path d="M189 111q11-12 4-22l-7-4" fill="none"/>
+      <rect x="181" y="109" width="21" height="18" rx="5" fill="#f1dbb6"/>
+    </g>
+    <path stroke="#59473d" stroke-width="3" stroke-dasharray="6 2" d="M63 106h88m-92 5h94m-99 5h106"/>
+    <path stroke="#59473d" stroke-width="3" d="M86 116h31m67 0h15"/>
+    <path fill="#9cd5c1" d="M98 38h36v27H98z"/>
+    <path stroke="#2f444b" stroke-width="2" d="M98 44h37m-19-6v5m-3 8h6m-6 5h16"/>
+    <path fill="#fff5da" stroke="#1b252b" stroke-width="1.5" d="m103 50 11 10-6 1-4 5Z"/>
+  </symbol>
+  <symbol id="telephones" viewBox="0 0 240 140">
+    <g fill="#c85232" stroke="#352530" stroke-width="4" stroke-linejoin="round">
+      <path d="M48 103 86 45h68l38 58v16H48Z"/>
+      <path d="M42 48Q49 16 120 16t78 32v12h-45V46q-32-7-66 0v14H42z"/>
+      <path d="M48 104h144"/>
+      <circle cx="120" cy="75" r="27" fill="#fff0ca"/>
+      <circle cx="120" cy="75" r="20" fill="none" stroke-width="7" stroke-dasharray="7 5.56"/>
+    </g>
+  </symbol>
+  <symbol id="mobile" viewBox="0 0 240 140">
+    <g transform="rotate(12 120 70)" stroke="#30253a" stroke-width="4" stroke-linejoin="round">
+      <path d="M88 10h9v27h-9Z" fill="#303138"/>
+      <rect x="83" y="25" width="70" height="100" rx="15" fill="#265573"/>
+      <rect x="93" y="36" width="50" height="35" rx="4" fill="#b2de9a"/>
+      <path d="M100 57h4m3 0h4m3 0h4m3 0h4m3 0h4" stroke="#526647"/>
+      <path d="M95 81h46m-46 11h46m-46 11h46m-46 11h46" stroke="#f4e6bf" stroke-width="6" stroke-dasharray="12 5"/>
+    </g>
+  </symbol>
+  <symbol id="radio" viewBox="0 0 240 140">
+    <g stroke="#362430" stroke-width="4" stroke-linejoin="round">
+      <path d="M53 57V24h131v33" fill="none"/>
+      <rect x="39" y="39" width="162" height="82" rx="8" fill="#b84f29"/>
+      <rect x="49" y="50" width="142" height="60" rx="3" fill="#f3db99"/>
+      <path d="M61 63h68m-68 8h68m-68 8h68m-68 8h68m-68 8h68"/>
+      <circle cx="160" cy="80" r="16" fill="#31524c"/>
+      <path d="M160 80l7-9" stroke="#f3db99"/>
+    </g>
+  </symbol>
+  <symbol id="storage" viewBox="0 0 240 140">
+    <g stroke="#352530" stroke-width="3.5">
+      <path d="M64 13h98l14 14v99H64z" fill="#285069"/>
+      <path d="M86 13h66v44H86z" fill="#aeb7b2"/>
+      <path d="M132 21h10v28h-10z"/>
+      <path d="M78 70h84v56H78z" fill="#f3e7cd"/>
+      <path d="M87 92h64M87 103h64M87 114h33" stroke="#378083"/>
+      <path d="M78 77h84" stroke="#d35733" stroke-width="10"/>
+    </g>
+  </symbol>
+  <symbol id="modems" viewBox="0 0 240 140">
+    <g stroke="#332331" stroke-width="4" stroke-linejoin="round">
+      <path d="M28 70l25-33h140l18 33v37H28Z" fill="#17665e"/>
+      <path d="M28 70h183l-18-33H53Z" fill="#2a9082"/>
+      <path d="M44 89h84" stroke-dasharray="12 6" stroke-width="13"/>
+      <path d="M149 89h48" stroke="#9affc0" stroke-width="5" stroke-dasharray="5 6"/>
+    </g>
+  </symbol>
+  <symbol id="telegraph" viewBox="0 0 240 140">
+    <g stroke="#352430" stroke-width="4" stroke-linejoin="round">
+      <path d="m27 96 15-14h153l14 14v20H27z" fill="#bd713f"/>
+      <path d="M27 96h182"/>
+      <path fill="#f1b858" d="M50 82V48h23v34Zm50 0V38h19v44Zm68 0V67h14v15Z"/>
+      <path d="M50 54l133-12 1 11-134 9Z" fill="#efb04a"/>
+      <rect x="153" y="27" width="45" height="16" rx="7" fill="#31212f"/>
+      <circle cx="110" cy="56" r="8" fill="#fff4d2"/>
+    </g>
+  </symbol>
+</svg>

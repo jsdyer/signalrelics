@@ -3,9 +3,18 @@
 [Explore the collection](https://coolcode.ca/signalrelics/): historical modems, computers, terminals, telephones, exchanges, telegraphs, radio equipment and storage hardware from Science Museum Group.
 
 <!-- coolcode:guide -->
-Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. Search Ingenium by keyword or enter a reviewed record ID such as 2001.0013.001 for the Hyperion prototype. Follow links to related Canadian objects and original museum records.
-From a peanut tube to a BlackBerry — Follow ten Canadian connections through the Smithsonian’s radio, telephone and computing collections. A connection might be the maker, the place of manufacture or the programmer.
+Guess which museum record comes first, Canada’s Dynalogic Hyperion or the Apple Macintosh. Reveal the two-year gap and open both records. Try a pair from the catalogue, compare objects across searches or follow the Hyperion prototype to Ingenium.
 <!-- /coolcode:guide -->
+
+## Which came first?
+
+[Play the opening pair](https://coolcode.ca/signalrelics/#first=co8098279&second=co459306&view=play) · [Check the answer](https://coolcode.ca/signalrelics/#first=co8098279&second=co459306&view=answer)
+
+The Science Museum Group dates the [Canadian Dynalogic Hyperion](https://collection.sciencemuseumgroup.org.uk/objects/co8098279) to 1982 and the [Apple Macintosh](https://collection.sciencemuseumgroup.org.uk/objects/co459306) to 1984. The two-year gap compares museum records. Product introductions and invention dates can differ. Ingenium’s [1982 Hyperion prototype](https://coolcode.ca/signalrelics/canadian-makers/objects/2001.0013.001/) is a related catalogue object with its own source.
+
+The 2025-04-09 edition provides 706 records with the same numeric start and end year, excluding conflicting source dates. The remaining records stay in the full catalogue. Titles are shortened and years hidden in the question. Category illustrations are original symbols. Inspect both records shows the full titles, date fields, individual credits and available museum previews. A broken preview leaves the data and source links intact.
+
+Next pair steps through the featured questions and then draws from the complete single-year selection. Shuffle skips straight to a random pair. Pick two searches within that selection by title, maker or museum ID. The first guess on each unordered pair in the current tab counts. Revealing the dates without a guess leaves the score unchanged. Reload to reset it. Shared fragments contain just the two public IDs and the view state.
 
 ## Live Ingenium catalogue
 
@@ -36,6 +45,8 @@ For a date with reversed numeric bounds, Inspect and Compare explain how the fil
 Title, maker and date metadata are CC0. Descriptions and other text are CC BY 4.0, attributed to **© The Board of Trustees of the Science Museum**, with original-record links. Media rights are evaluated independently for each image. Only recognized CC BY-NC-SA 4.0, CC BY-NC-ND 4.0 or Open Government Licence v3.0 media are displayed. The noncommercial image licences must be respected; do not add commercial reuse without reviewing/removing those images. A thumbnail is not a full-resolution download or permission for other images on the record. Unknown/mixed rights are excluded from previews.
 
 ## Expand or customize
+
+Edit the `timelinePairs` list of ID pairs in [config.json](web/config.json) to change the opening rounds. Add optional short clues in `timelineNames`. Missing, repeated or ineligible IDs cannot form a featured game. New single-year records from a validated collection refresh automatically join the picker. Check featured object dates after any update. Preview and test both play and answer links before publishing.
 
 **Ingenium selection.** Open a public object page at `https://collections.ingenium.ca/en/id/<full-record-id>/` and check its title, date, manufacturer, model, city and province against the record. Add those facts to `web/canadian-makers/records.json`, preserve date qualifiers, leave unknown models blank, and update the review date after checking the full selection. Run the checks below and `python3 scripts/build.py`. The build validates full record IDs and creates the profiles, links and sitemap offline. Inspect the new page under `dist/canadian-makers/objects/<full-record-id>/` and publish the reviewed source change through the normal main branch workflow. No image, catalogue description, API key or downloaded museum archive is needed for this selection.
 

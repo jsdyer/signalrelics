@@ -17,6 +17,53 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_game(page, records):
+    years = {r["id"]: r["start"] for r in records if r.get("start") == r.get("end") and not r.get("sourceYears")}
+    if years.get("co8098279") != 1982 or years.get("co459306") != 1984:
+        return  # Allow the collection to change in a later edition.
+    page.set_viewport_size({"width": 320, "height": 740})
+    left = page.locator("#relic-left")
+    assert left.is_visible() and page.locator("#solution").is_hidden()
+    assert "Dynalogic" in left.inner_text() and "1982" not in left.inner_text()
+    page.wait_for_function("document.querySelector('#relic-left use').getBBox().width > 0")
+    left.press("Enter")
+    assert page.locator("#score").inner_text() == "1 / 1 correct"
+    assert page.locator("#apart").inner_text() == "2 years apart"
+    assert "1982" in left.inner_text()
+    assert page.url.endswith("#first=co8098279&second=co459306&view=answer")
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    page.locator("#inspect-pair").click()
+    assert page.locator("#museum-files article").count() == 2
+    assert page.locator("#prototype").is_visible()
+    assert page.locator("#citations a").first.get_attribute("href").endswith("/objects/co8098279")
+    page.locator("#back-to-game").click()
+    page.locator("#replay-round").click()
+    page.locator("#relic-right").click()
+    assert page.locator("#score").inner_text() == "1 / 1 correct"
+    page.reload()
+    page.locator("#solution").wait_for()
+    assert "correct" not in page.locator("#score").inner_text()
+    page.locator("#new-round").click()
+    assert page.url.endswith("view=play")
+    page.locator("#customize").click()
+    page.locator("#term-a").fill("no-such-record")
+    assert page.locator("#start-custom").is_disabled()
+    page.locator("#term-a").fill("co459306")
+    page.locator("#term-b").fill("co459306")
+    assert page.locator("#start-custom").is_disabled()
+    if years.get("co8210533") == 1984:
+        page.locator("#term-b").fill("co8210533")
+        page.locator("#start-custom").click()
+        page.locator("#same").click()
+        assert page.locator("#apart").inner_text() == "Same year"
+        assert page.locator("#score").inner_text() == "1 / 1 correct"
+    page.locator("#surprise").click()
+    page.locator("#reveal-dates").click()
+    assert page.locator("#solution").is_visible()
+    page.set_viewport_size({"width": 1280, "height": 1000})
+    page.goto(page.url.split("#")[0])
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
@@ -33,6 +80,7 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.locator(".card").first.wait_for()
                 records = json.loads((ROOT / "dist/data/objects.json").read_bytes())["records"]
+                check_game(page, records)
                 # Navigation stays in the same sorted result set, including beyond the first page.
                 cards = page.locator(".card")
                 initial = cards.first.locator(".comparison-trigger").get_attribute("data-id")
@@ -168,7 +216,7 @@ def main():
                 assert len(requests) == previous_queries
                 assert not errors, errors
                 browser.close()
-            print("Browser checks passed: project subpath, filters, details, saved persistence, safe text and mobile layout")
+            print("Browser checks passed: project subpath, timeline game, filters, details, saved persistence, safe text and mobile layout")
         finally:
             server.shutdown()
 
